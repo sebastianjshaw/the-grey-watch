@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import CharacterCard from '../../components/CharacterCard.astro';
 import Unconfirmed from '../../components/Unconfirmed.astro';
 import { faction } from '../../../factions/index.mjs';
-import { units, attachedTo, groupBySlug } from '../../lib/army.mjs';
+import { units, attachedTo, groupBySlug, placeOf } from '../../lib/army.mjs';
 import { getEntry, sagasFor } from '../../lib/content.mjs';
 import { url } from '../../lib/url.mjs';
 
@@ -21,7 +21,7 @@ const L = faction.labels;
 const sagas = sagasFor('units', u.slug);
 const facts = [
   ['Type', u.type],
-  [L.group, group ? group.name : u.groupCell],
+  [L.group, placeOf(u).name],
   ['Role', u.loreName && u.loreName !== u.name ? u.loreName : ''],
   ['Formation', u.formation],
   ['Number', u.number],
@@ -33,7 +33,7 @@ const facts = [
 const loadouts = [['Leader weapons', u.leaderWeapons], ['Weapons', u.weapons], ['Special weapons', u.specialWeapons]].filter(([, v]) => v.length);
 ---
 <Base title={u.name}>
-  <p class="ds-hero__eyebrow">{group ? <a href={url(`groups/${group.slug}/`)}>{group.name}</a> : L.ungrouped} · {L.unit}</p>
+  <p class="ds-hero__eyebrow">{placeOf(u).href ? <a href={url(placeOf(u).href)}>{placeOf(u).name}</a> : placeOf(u).name} · {L.unit}</p>
   <h1>{u.insignia && <span class="ds-rune" aria-hidden="true">{u.insignia} </span>}{u.name}</h1>
   {u.description && <p class="ds-prose">{u.description}</p>}
   <PhotoStrip photos={photosFor(u.slug)} />

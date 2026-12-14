@@ -4,7 +4,7 @@ import { photosFor } from '../../lib/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import Unconfirmed from '../../components/Unconfirmed.astro';
 import { faction } from '../../../factions/index.mjs';
-import { characters, unitFor, groupBySlug, isUnconfirmed, isHome } from '../../lib/army.mjs';
+import { characters, unitFor, groupBySlug, isUnconfirmed, isHome, placeOf } from '../../lib/army.mjs';
 import { getEntry, sagasFor } from '../../lib/content.mjs';
 import { url } from '../../lib/url.mjs';
 
@@ -21,7 +21,7 @@ const flagged = [...new Set([...(isUnconfirmed(c.name) ? [c.name] : []), ...(lor
 const facts = [
   ['Model', c.type],
   ['Rank', c.loreName],
-  [L.group, group ? group.name : isHome(c) ? L.ungrouped : c.army],
+  [L.group, isHome(c) ? placeOf(c).name : c.army],
   ['Attached to', unit ? unit.unitName : c.unitName],
   ['Wargear', c.leaderWeapons.join(', ')],
   ['Models', c.models ? String(c.models) : 'None owned yet'],
@@ -29,7 +29,7 @@ const facts = [
 ].filter(([, v]) => v);
 ---
 <Base title={c.name}>
-  <p class="ds-hero__eyebrow">{group ? <a href={url(`groups/${group.slug}/`)}>{group.name}</a> : isHome(c) ? L.ungrouped : L.guests} · {L.character}</p>
+  <p class="ds-hero__eyebrow">{placeOf(c).href ? <a href={url(placeOf(c).href)}>{placeOf(c).name}</a> : placeOf(c).name} · {L.character}</p>
   <h1>{c.name}</h1>
   {c.title && <p class="ds-hero__tagline">{c.title}</p>}
   <Unconfirmed names={flagged} />

@@ -128,10 +128,31 @@ export const groups = faction.groups.map((g) => ({
   characters: characters.filter((c) => isHome(c) && c.group === g.slug),
 }));
 
+// Faction-defined sections for kindredless formations (e.g. the Iron Hearth).
+const sectionDefs = faction.sections || [];
+for (const r of [...units, ...characters]) {
+  if (isHome(r) && !r.group) r.section = sectionDefs.find((s) => s.match(r))?.slug || null;
+}
+export const sections = sectionDefs.map((s) => ({
+  ...s,
+  units: units.filter((u) => u.section === s.slug),
+  characters: characters.filter((c) => c.section === s.slug),
+}));
+
 export const ungrouped = {
-  units: units.filter((u) => isHome(u) && !u.group),
-  characters: characters.filter((c) => isHome(c) && !c.group),
+  units: units.filter((u) => isHome(u) && !u.group && !u.section),
+  characters: characters.filter((c) => isHome(c) && !c.group && !c.section),
 };
+
+// Where a record sits: its kindred, a faction section, above the kindreds, or a guest.
+export function placeOf(r) {
+  const g = faction.groups.find((x) => x.slug === r.group);
+  if (g) return { key: g.slug, name: g.name, swatch: g.swatch, href: `groups/${g.slug}/` };
+  const s = sectionDefs.find((x) => x.slug === r.section);
+  if (s) return { key: s.slug, name: s.name, swatch: s.swatch, href: `units/#${s.slug}` };
+  if (isHome(r)) return { key: 'none', name: faction.labels.ungrouped };
+  return { key: 'guests', name: faction.labels.guests };
+}
 
 export const guests = {
   units: units.filter((u) => !isHome(u)),

@@ -107,6 +107,18 @@ export default {
     },
   ],
 
+  // Formations that sit outside the kindreds but get their own section,
+  // split out of "Above the kindreds". Only rows with no kindred are considered.
+  sections: [
+    {
+      slug: 'iron-hearth',
+      name: 'The Iron Hearth',
+      swatch: 'var(--kindred-iron)',
+      description: 'Jarek Ironhand’s charge: the Iron Priest, his servitor, the company’s Dreadnought and the vehicles of the Iron Hearth.',
+      match: (r) => r.unitName === 'The Iron Hearth' || r.number === '19',
+    },
+  ],
+
   // Model photos: <photoDir>/<unit-or-character-slug>-<n>.jpg
   photoDir: 'photos/the-grey-watch',
 

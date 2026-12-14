@@ -4,7 +4,8 @@ import CharacterCard from '../components/CharacterCard.astro';
 import UnitCard from '../components/UnitCard.astro';
 import Unconfirmed from '../components/Unconfirmed.astro';
 import { faction } from '../../factions/index.mjs';
-import { findCharacter, ungrouped, groups } from '../lib/army.mjs';
+import { findCharacter, ungrouped, groups, sections as extra } from '../lib/army.mjs';
+import { url } from '../lib/url.mjs';
 import { getEntry } from '../lib/content.mjs';
 const L = faction.labels;
 const page = getEntry('pages', 'household');
@@ -22,4 +23,9 @@ const otherCharacters = ungrouped.characters.filter((c) => !faction.household.in
   </>)}
   <h2>{L.ungrouped}</h2>
   <div class="ds-grid">{ungrouped.units.map((u) => <UnitCard unit={u} />)}</div>
+  {extra.map((s) => (<>
+    <h2>{s.name}</h2>
+    {s.description && <p class="ds-prose ds-muted">{s.description}</p>}
+    <div class="ds-grid">{s.units.map((u) => <UnitCard unit={u} />)}</div>
+  </>))}
 </Base>

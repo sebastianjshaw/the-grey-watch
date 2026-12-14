@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import CharacterCard from '../../components/CharacterCard.astro';
 import { faction } from '../../../factions/index.mjs';
-import { groups, ungrouped, guests } from '../../lib/army.mjs';
+import { groups, ungrouped, guests, sections as extra } from '../../lib/army.mjs';
 const L = faction.labels;
 const sections = [
   { title: L.ungrouped, list: ungrouped.characters },
+  ...extra.map((s) => ({ title: s.name, list: s.characters })),
   ...groups.map((g) => ({ title: g.name, list: g.characters })),
   { title: L.guests, list: guests.characters },
 ].filter((s) => s.list.length);

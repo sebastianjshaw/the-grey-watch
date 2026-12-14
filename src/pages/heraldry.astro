@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Unconfirmed from '../components/Unconfirmed.astro';
 import { faction } from '../../factions/index.mjs';
-import { units, characters, groups, isHome } from '../lib/army.mjs';
+import { units, characters, groups, isHome, placeOf } from '../lib/army.mjs';
 import { getEntry } from '../lib/content.mjs';
 import { url } from '../lib/url.mjs';
 const page = getEntry('pages', 'heraldry');
@@ -40,7 +40,7 @@ const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`charac
             <tr>
               <td><span class="ds-rune">{r.insignia}</span> {r.insigniaName}</td>
               <td><a href={hrefFor(r)}>{r.name}</a>{r.formation && <span class="ds-muted"> ({r.formation})</span>}<br /><span class="ds-muted">{r.type}</span></td>
-              <td>{g ? <><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>{g.name}</> : <span class="ds-muted">{L.ungrouped}</span>}</td>
+              <td>{placeOf(r).swatch ? <><span class="ds-swatch" style={`--swatch: ${placeOf(r).swatch}`}></span>{placeOf(r).name}</> : <span class="ds-muted">{placeOf(r).name}</span>}</td>
               <td>{r.colour}</td>
               <td>{r.meaning}</td>
             </tr>

@@ -2,7 +2,7 @@
 // <photoDir>/<slug>-<n>.<ext>, e.g. photos/the-grey-watch/hallvard-hornsong-1.jpg.
 // Case and spaces in the name don't matter: "Hallvard-Hornsong-1.jpg" works too.
 import { faction } from '../../factions/index.mjs';
-import { characters, units, slugify } from './army.mjs';
+import { characters, units, slugify, placeOf } from './army.mjs';
 
 const files = import.meta.glob('/photos/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' });
 const dir = `/${faction.photoDir.replace(/^\/|\/$/g, '')}/`;
@@ -23,7 +23,8 @@ export const photos = Object.entries(files)
     const stem = slugify(file.replace(/\.[^.]+$/, ''));
     const subject = subjects.find((s) => stem === s.slug || (stem.startsWith(`${s.slug}-`) && /^\d+$/.test(stem.slice(s.slug.length + 1))));
     const n = subject && stem !== subject.slug ? Number(stem.slice(subject.slug.length + 1)) : 0;
-    return { file, image, subject, n, alt: subject ? `${subject.name}, photo ${n || 1}` : file };
+    const record = subject && [...characters, ...units].find((r) => r.slug === (subject.target || subject.slug));
+    return { file, image, subject, n, place: record ? placeOf(record) : null, alt: subject ? `${subject.name}, photo ${n || 1}` : file };
   })
   .sort((a, b) => (a.subject?.name || a.file).localeCompare(b.subject?.name || b.file) || a.n - b.n);
 

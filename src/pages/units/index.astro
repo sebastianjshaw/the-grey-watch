@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import UnitCard from '../../components/UnitCard.astro';
 import { faction } from '../../../factions/index.mjs';
-import { groups, ungrouped, guests } from '../../lib/army.mjs';
+import { groups, ungrouped, guests, sections as extra } from '../../lib/army.mjs';
 const L = faction.labels;
 const sections = [
-  { title: L.ungrouped, units: ungrouped.units },
+  { title: L.ungrouped, slug: 'above', units: ungrouped.units },
+  ...extra.map((s) => ({ title: s.name, slug: s.slug, description: s.description, units: s.units })),
   ...groups.map((g) => ({ title: g.name, units: g.units })),
   { title: L.guests, units: guests.units },
 ].filter((s) => s.units.length);
@@ -13,7 +14,8 @@ const sections = [
 <Base title={L.units}>
   <h1>{L.units}</h1>
   {sections.map((s) => (<>
-    <h2>{s.title}</h2>
+    <h2 id={s.slug}>{s.title}</h2>
+    {s.description && <p class="ds-prose ds-muted">{s.description}</p>}
     <div class="ds-grid">{s.units.map((u) => <UnitCard unit={u} />)}</div>
   </>))}
 </Base>
