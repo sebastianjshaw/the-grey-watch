@@ -20,7 +20,9 @@ const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`charac
   <h1>{L.heraldry}</h1>
   {faction.banners && (
     <figure style="margin:0 0 var(--space-6)">
-      <img src={url(faction.banners.src)} alt={faction.banners.alt} style="max-width:min(100%, 26rem);display:block" />
+      <div style="display:flex;gap:var(--space-5);align-items:flex-start;flex-wrap:wrap">
+        {faction.banners.images.map((b) => <img src={url(b.src)} alt={b.alt} style="height:min(80vh, 40rem);width:auto" />)}
+      </div>
       {faction.banners.caption && <figcaption class="ds-muted" style="font-size:var(--text-sm);margin-top:var(--space-2)">{faction.banners.caption}</figcaption>}
     </figure>
   )}

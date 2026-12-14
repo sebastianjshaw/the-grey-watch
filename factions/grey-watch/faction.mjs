@@ -107,11 +107,19 @@ export default {
     },
   ],
 
-  // Banner art shown on the heraldry page (path under public/).
+  // Banner art shown on the heraldry page (paths under public/).
   banners: {
-    src: 'banners/ancient-banners.svg',
-    alt: 'Two hanging banners: the verdigris Eirungar banner edged in copper, with the raven skull and the runes EIRUNGAR, and the black company banner edged in steel, with XIV, the raven skull, the three kindred diamonds and the runes VAKT.',
-    caption: 'The ancient banners: the Eirungar banner (left) and the company banner (right).',
+    caption: 'The ancient banners as print strips: each folds over at the dashed line, so the top half is the back of the banner.',
+    images: [
+      {
+        src: 'banners/ancient-banners-1.png',
+        alt: 'The company banner: a black strip edged in steel with XIV, the raven skull, the three kindred diamonds and a rune column, shown front and back.',
+      },
+      {
+        src: 'banners/ancient-banners-2.png',
+        alt: 'The Eirungar banner: a verdigris strip edged in copper with the raven skull on a black shield and a rune column, shown front and back.',
+      },
+    ],
   },
 
   // Character slugs shown on the household page, in order.
