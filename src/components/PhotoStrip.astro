@@ -1,0 +1,16 @@
+---
+import { Image, getImage } from 'astro:assets';
+const { photos = [] } = Astro.props;
+const items = await Promise.all(
+  photos.map(async (p) => ({ ...p, full: await getImage({ src: p.image, width: Math.min(p.image.width, 2000), format: 'jpeg' }) })),
+);
+---
+{items.length > 0 && (
+  <div class="ds-photos">
+    {items.map((p) => (
+      <a href={p.full.src} class="ds-photo">
+        <Image src={p.image} alt={p.alt} width={800} widths={[400, 800]} sizes="(min-width: 60rem) 24rem, 90vw" format="webp" />
+      </a>
+    ))}
+  </div>
+)}

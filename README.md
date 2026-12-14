@@ -34,6 +34,10 @@ Node 22.23 or later (Astro 7).
 | `content/<id>/sagas/<slug>.md` | Sagas. Frontmatter `characters:` and `groups:` list slugs to cross-link |
 | `design-system/` | Tokens and themes. See its README. Live reference at `/design-system/` |
 
+### Photos
+
+Drop photos in the faction's `photoDir` (`photos/the-grey-watch/` for the Wolves), named by the unit or character slug plus a number: `hallvard-hornsong-1.jpg`, `the-horn-riders-2.jpg`. Case and spaces don't matter. The build resizes them, adds them to that unit's or character's page and to the gallery, and lists any file it can't match. The slug is the last part of the page's URL.
+
 ### Unconfirmed names
 
 Invented names that Seb hasn't confirmed are listed in `unconfirmed` in the faction config and in each Markdown file's frontmatter. Pages show them in a warning callout and character cards carry an "unconfirmed" badge. Remove a name from both places once it's settled.

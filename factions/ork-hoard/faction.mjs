@@ -79,6 +79,8 @@ export default {
     },
   ],
 
+  photoDir: 'photos/ork-hoard',
+
   household: ['warboss-gorgrot', 'gloomgob'],
 
   unconfirmed: [],

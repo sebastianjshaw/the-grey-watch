@@ -107,6 +107,9 @@ export default {
     },
   ],
 
+  // Model photos: <photoDir>/<unit-or-character-slug>-<n>.jpg
+  photoDir: 'photos/the-grey-watch',
+
   // Banner art shown on the heraldry page (paths under public/).
   banners: {
     caption: 'The ancient banners as print strips: each folds over at the dashed line, so the top half is the back of the banner.',

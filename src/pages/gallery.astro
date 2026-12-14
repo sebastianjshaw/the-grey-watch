@@ -1,8 +1,48 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { faction } from '../../factions/index.mjs';
+import { groups } from '../lib/army.mjs';
+import { photos } from '../lib/photos.mjs';
+import { url } from '../lib/url.mjs';
+const L = faction.labels;
+const items = await Promise.all(
+  photos.map(async (p) => ({ ...p, full: await getImage({ src: p.image, width: Math.min(p.image.width, 2000), format: 'jpeg' }) })),
+);
+const filters = [
+  { key: 'all', label: 'All' },
+  ...groups.filter((g) => items.some((p) => p.subject?.group === g.slug)).map((g) => ({ key: g.slug, label: g.name })),
+  ...(items.some((p) => p.subject && !p.subject.group) ? [{ key: 'none', label: L.ungrouped }] : []),
+];
 ---
-<Base title={faction.labels.gallery}>
-  <h1>{faction.labels.gallery}</h1>
-  <p class="ds-prose">No photos yet. Drop images in <code>public/photos/{faction.id}/</code> named by unit or character slug (for example <code>the-horn-riders-1.jpg</code>); unit and character pages will pick them up once the photo strip is wired in.</p>
+<Base title={L.gallery}>
+  <h1>{L.gallery}</h1>
+  {items.length === 0 ? (
+    <p class="ds-prose ds-muted">No photos yet. Add images to <code>{faction.photoDir}/</code> named by unit or character slug, for example <code>the-horn-riders-1.jpg</code>.</p>
+  ) : (<>
+    {filters.length > 2 && (
+      <p class="ds-gallery-filters" role="group" aria-label={`Filter by ${L.group.toLowerCase()}`}>
+        {filters.map((f, i) => <button type="button" class="ds-badge" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </p>
+    )}
+    <div class="ds-photos">
+      {items.map((p) => (
+        <figure class="ds-photo" data-group={p.subject ? p.subject.group || 'none' : 'none'} style="margin:0">
+          <a href={p.full.src}><Image src={p.image} alt={p.alt} width={800} widths={[400, 800]} sizes="(min-width: 60rem) 24rem, 90vw" format="webp" /></a>
+          <figcaption class="ds-photo__caption">
+            {p.subject ? <a href={url(p.subject.href)}>{p.subject.name}</a> : <>{p.file} <span class="ds-badge">no match</span></>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </>)}
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((el) => {
+        el.hidden = b.dataset.filter !== 'all' && el.dataset.group !== b.dataset.filter;
+      });
+    }));
+  </script>
 </Base>

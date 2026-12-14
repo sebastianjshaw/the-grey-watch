@@ -1,4 +1,6 @@
 ---
+import PhotoStrip from '../../components/PhotoStrip.astro';
+import { photosFor } from '../../lib/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import CharacterCard from '../../components/CharacterCard.astro';
 import Unconfirmed from '../../components/Unconfirmed.astro';
@@ -34,6 +36,7 @@ const loadouts = [['Leader weapons', u.leaderWeapons], ['Weapons', u.weapons], [
   <p class="ds-hero__eyebrow">{group ? <a href={url(`groups/${group.slug}/`)}>{group.name}</a> : L.ungrouped} · {L.unit}</p>
   <h1>{u.insignia && <span class="ds-rune" aria-hidden="true">{u.insignia} </span>}{u.name}</h1>
   {u.description && <p class="ds-prose">{u.description}</p>}
+  <PhotoStrip photos={photosFor(u.slug)} />
   <dl class="ds-facts">
     {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
     {loadouts.map(([k, v]) => (<><dt>{k}</dt><dd><ul>{v.map((w) => <li>{w}</li>)}</ul></dd></>))}

@@ -1,4 +1,6 @@
 ---
+import PhotoStrip from '../../components/PhotoStrip.astro';
+import { photosFor } from '../../lib/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import Unconfirmed from '../../components/Unconfirmed.astro';
 import { faction } from '../../../factions/index.mjs';
@@ -32,6 +34,7 @@ const facts = [
   {c.title && <p class="ds-hero__tagline">{c.title}</p>}
   <Unconfirmed names={flagged} />
   {c.description && <p class="ds-prose">{c.description}</p>}
+  <PhotoStrip photos={photosFor(c.slug)} />
   <dl class="ds-facts">
     {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'Attached to' && unit ? <a href={url(`units/${unit.slug}/`)}>{v}</a> : v}</dd></>))}
   </dl>
