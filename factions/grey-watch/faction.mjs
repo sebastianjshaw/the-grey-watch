@@ -107,6 +107,13 @@ export default {
     },
   ],
 
+  // Banner art shown on the heraldry page (path under public/).
+  banners: {
+    src: 'banners/ancient-banners.svg',
+    alt: 'Two hanging banners: the verdigris Eirungar banner edged in copper, with the raven skull and the runes EIRUNGAR, and the black company banner edged in steel, with XIV, the raven skull, the three kindred diamonds and the runes VAKT.',
+    caption: 'The ancient banners: the Eirungar banner (left) and the company banner (right).',
+  },
+
   // Character slugs shown on the household page, in order.
   household: ['skorri-haldorsson', 'jarek-ironhand', 'ulfric-shadeborn'],
 

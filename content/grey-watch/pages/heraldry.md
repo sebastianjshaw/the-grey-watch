@@ -16,11 +16,7 @@ The runes are Elder Futhark, chosen for meaning and because each is a few straig
 
 ## The ancient banners
 
-Two company banners: a verdigris field edged in copper carrying the raven-skull mark and a rune column, and a void-black field edged in steel carrying XIV, the raven skull, the three kindred diamonds (iron, bronze, copper) and a second rune column. The site's colours are sampled from them.
-
-## Pack shoulder colours
-
-Pack shoulder colours come from the army sheet and are shown on each pack's page: gold for the Jarl's household and Wolf Guard, silver for Long Fangs, bronze for Grey Hunters, bone for Claws, white for Scouts and iron grey for the Iron Hearth.
+The Eirungar banner is a verdigris field edged in copper, with the raven-skull mark and the kindred's name in runes (ᛖᛁᚱᚢᚾᚷᚨᚱ). The company banner is a void-black field edged in steel, with XIV, the raven skull, the three kindred diamonds (iron, bronze and copper) and ᚹᚨᚲᛏ, *vakt*, "watch". The site's colours are sampled from them.
 
 ## Still to decide
 

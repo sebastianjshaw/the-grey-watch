@@ -2,11 +2,49 @@
 import Base from '../layouts/Base.astro';
 import Unconfirmed from '../components/Unconfirmed.astro';
 import { faction } from '../../factions/index.mjs';
+import { units, characters, groups, isHome } from '../lib/army.mjs';
 import { getEntry } from '../lib/content.mjs';
+import { url } from '../lib/url.mjs';
 const page = getEntry('pages', 'heraldry');
+const L = faction.labels;
+
+// Every pack's shoulder marking, straight from the sheet, ordered by group then pack number.
+const order = (r) => [groups.findIndex((g) => g.slug === r.group), Number(r.number) || 99];
+const marked = [...units, ...characters]
+  .filter((r) => isHome(r) && r.insignia)
+  .sort((a, b) => { const [ga, na] = order(a), [gb, nb] = order(b); return ga - gb || na - nb; });
+const groupName = (slug) => groups.find((g) => g.slug === slug);
+const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`characters/${r.slug}/`);
 ---
-<Base title={faction.labels.heraldry}>
-  <h1>{faction.labels.heraldry}</h1>
+<Base title={L.heraldry}>
+  <h1>{L.heraldry}</h1>
+  {faction.banners && (
+    <figure style="margin:0 0 var(--space-6)">
+      <img src={url(faction.banners.src)} alt={faction.banners.alt} style="max-width:min(100%, 26rem);display:block" />
+      {faction.banners.caption && <figcaption class="ds-muted" style="font-size:var(--text-sm);margin-top:var(--space-2)">{faction.banners.caption}</figcaption>}
+    </figure>
+  )}
   {page ? <div class="ds-prose"><Unconfirmed names={page.frontmatter.unconfirmed} /><page.Content /></div>
         : <p class="ds-muted">Add <code>content/{faction.id}/pages/heraldry.md</code>.</p>}
+  {marked.length > 0 && (<>
+    <h2>{L.unit} shoulder runes</h2>
+    <p class="ds-muted">From the army sheet. The rune sits on the right pauldron as the pack marking.</p>
+    <table>
+      <thead><tr><th>Rune</th><th>{L.unit}</th><th>{L.group}</th><th>{L.colour}</th><th>Meaning</th></tr></thead>
+      <tbody>
+        {marked.map((r) => {
+          const g = groupName(r.group);
+          return (
+            <tr>
+              <td><span class="ds-rune">{r.insignia}</span> {r.insigniaName}</td>
+              <td><a href={hrefFor(r)}>{r.name}</a>{r.formation && <span class="ds-muted"> ({r.formation})</span>}<br /><span class="ds-muted">{r.type}</span></td>
+              <td>{g ? <><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>{g.name}</> : <span class="ds-muted">{L.ungrouped}</span>}</td>
+              <td>{r.colour}</td>
+              <td>{r.meaning}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </>)}
 </Base>

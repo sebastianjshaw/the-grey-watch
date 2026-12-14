@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1560" role="img" aria-labelledby="t">
+  <title id="t">The Grey Watch ancient banners: the Eirungar banner and the company banner (XIV)</title>
+  <defs>
+    <path id="skull" d="M0-58c-46 0-74 22-74 52 0 18 9 31 26 40l14 8 14 52 12 152 8 28 8-28 12-152 14-52 14-8c17-9 26-22 26-40 0-30-28-52-74-52Zm-36 30c16 0 28 12 31 30-12 6-34 7-50-2-5-14 3-28 19-28Zm72 0c16 0 24 14 19 28-16 9-38 8-50 2 3-18 15-30 31-30ZM-6 26l6-40 6 40v122l-6 34-6-34Z" fill="#ebe3d4" fill-rule="evenodd"/>
+    <g id="diamond"><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/></g>
+  </defs>
+  <rect width="920" height="1560" fill="#d8d3c8"/>
+  <rect x="352" y="0" width="38" height="1560" fill="#3d2b1d"/>
+
+  <!-- Eirungar banner: verdigris field, copper edge, rune column EIRUNGAR -->
+  <path d="M70 70h296v1418l-148-118-148 118Z" fill="#b87240"/>
+  <path d="M88 88h260v1360l-130-104-130 104Z" fill="#3e7c70"/>
+  <path d="M98 98h240v1335l-120-96-120 96Z" fill="none" stroke="#b87240" stroke-width="4"/>
+  <path d="M124 118h190v256l-95 76-95-76Z" fill="#b87240"/>
+  <path d="M134 128h170v242l-85 68-85-68Z" fill="#151515"/>
+  <use href="#skull" transform="translate(219 220) scale(0.62)"/>
+  <g fill="#ebe3d4" font-family="'Segoe UI Historic','Noto Sans Runic','Apple Symbols',serif" font-size="84" text-anchor="middle">
+    <text x="219" y="575">ᛖ</text><text x="219" y="665">ᛁ</text><text x="219" y="755">ᚱ</text><text x="219" y="845">ᚢ</text>
+    <text x="219" y="935">ᚾ</text><text x="219" y="1025">ᚷ</text><text x="219" y="1115">ᚨ</text><text x="219" y="1205">ᚱ</text>
+  </g>
+  <use href="#diamond" transform="translate(219 1275)" fill="#b87240" stroke="#6b4426" stroke-width="5"/>
+
+  <!-- Company banner: void field, steel edge, XIV, kindred diamonds, rune column VAKT -->
+  <path d="M555 70h296v1418l-148-118-148 118Z" fill="#9aabb5"/>
+  <path d="M572 88h262v1360l-131-104-131 104Z" fill="#151515"/>
+  <path d="M582 98h242v1335l-121-96-121 96Z" fill="none" stroke="#9aabb5" stroke-width="4"/>
+  <text x="703" y="200" fill="#ebe3d4" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="92" text-anchor="middle">XIV</text>
+  <use href="#skull" transform="translate(703 320)"/>
+  <use href="#diamond" transform="translate(631 790)" fill="#73777a" stroke="#3b3f42" stroke-width="5"/>
+  <use href="#diamond" transform="translate(703 790)" fill="#a87c3a" stroke="#5c4320" stroke-width="5"/>
+  <use href="#diamond" transform="translate(775 790)" fill="#5a9a8b" stroke="#b87240" stroke-width="5"/>
+  <g fill="#ebe3d4" font-family="'Segoe UI Historic','Noto Sans Runic','Apple Symbols',serif" font-size="84" text-anchor="middle">
+    <text x="703" y="1030">ᚹ</text><text x="703" y="1120">ᚨ</text><text x="703" y="1210">ᚲ</text><text x="703" y="1300">ᛏ</text>
+  </g>
+</svg>

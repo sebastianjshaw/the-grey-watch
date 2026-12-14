@@ -4,7 +4,7 @@ import CharacterCard from '../../components/CharacterCard.astro';
 import Unconfirmed from '../../components/Unconfirmed.astro';
 import { faction } from '../../../factions/index.mjs';
 import { units, attachedTo, groupBySlug } from '../../lib/army.mjs';
-import { getEntry } from '../../lib/content.mjs';
+import { getEntry, sagasFor } from '../../lib/content.mjs';
 import { url } from '../../lib/url.mjs';
 
 export function getStaticPaths() {
@@ -16,6 +16,7 @@ const lore = getEntry('units', u.slug);
 const attached = attachedTo(u);
 const siblings = u.formation ? units.filter((x) => x.formation === u.formation && x.slug !== u.slug) : [];
 const L = faction.labels;
+const sagas = sagasFor('units', u.slug);
 const facts = [
   ['Type', u.type],
   [L.group, group ? group.name : u.groupCell],
@@ -46,5 +47,9 @@ const loadouts = [['Leader weapons', u.leaderWeapons], ['Weapons', u.weapons], [
   {siblings.length > 0 && (<>
     <h2>Also in {u.formation}</h2>
     <ul>{siblings.map((s) => <li><a href={url(`units/${s.slug}/`)}>{s.name}</a> <span class="ds-muted">({s.type})</span></li>)}</ul>
+  </>)}
+  {sagas.length > 0 && (<>
+    <h2>Appears in</h2>
+    <ul>{sagas.map((x) => <li><a href={url(`sagas/${x.slug}/`)}>{x.frontmatter.title}</a></li>)}</ul>
   </>)}
 </Base>
