@@ -28,6 +28,22 @@ const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`charac
   )}
   {page ? <div class="ds-prose"><Unconfirmed names={page.frontmatter.unconfirmed} /><page.Content /></div>
         : <p class="ds-muted">Add <code>content/{faction.id}/pages/heraldry.md</code>.</p>}
+  {groups.some((g) => g.trim) && (<>
+    <h2>{L.group} trims</h2>
+    <p class="ds-muted">The trim marks the kindred. The runes are each pack's own, from the army sheet.</p>
+    <table>
+      <thead><tr><th>{L.group}</th><th>Trim recipe</th><th>{L.units}</th></tr></thead>
+      <tbody>
+        {groups.map((g) => (
+          <tr>
+            <td><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span><a href={url(`groups/${g.slug}/`)}>{g.name}</a></td>
+            <td>{g.trim}</td>
+            <td>{marked.filter((r) => r.group === g.slug).map((r, i) => <>{i > 0 && ', '}<span class="ds-rune">{r.insignia}</span> <a href={hrefFor(r)}>{r.name}</a></>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </>)}
   {marked.length > 0 && (<>
     <h2>{L.unit} shoulder runes</h2>
     <p class="ds-muted">From the army sheet. The rune sits on the right pauldron as the pack marking.</p>

@@ -2,17 +2,7 @@
 title: Heraldry
 ---
 
-The left pauldron carries the Great Company badge with kindred trim; the right pauldron keeps the normal pack marking. Wolf Guard add their kindred rune beside the badge, so their hearth reads even in a mixed squad.
-
-## Kindred trims and runes
-
-| Kindred | Trim recipe | Rune (Wolf Guard) | Claws | Specialists |
-|---|---|---|---|---|
-| Járnungar | Leadbelcher, Nuln Oil, Stormhost Silver edge | ᛁ Isa (ice, stillness) | 10 Blood Claws on foot | 1 Headtaker, 1 Thunderwolf |
-| Malmungar | Balthasar Gold, Agrax Earthshade, Gehenna's Gold edge | ᚱ Raidō (riding, the road) | 10 Blood Claws on foot, 5 Swiftclaws | 1 Headtaker, 1 Thunderwolf |
-| Eirungar | Fulgurite Copper, Nihilakh Oxide in recesses | ᛋ Sowilō (sun, sky) | 10 Skyclaws | 1 Headtaker, 1 Thunderwolf |
-
-The runes are Elder Futhark, chosen for meaning and because each is a few straight strokes, easy to paint freehand on a pauldron.
+The left pauldron carries the Great Company badge with kindred trim. The right pauldron carries the pack's own rune. Runes belong to packs, not kindreds: every pack, Wolf Guard included, has its own, and the Iron Hearth shares ᛋ Sowilō across its priests, Dreadnoughts and vehicles.
 
 ## The ancient banners
 

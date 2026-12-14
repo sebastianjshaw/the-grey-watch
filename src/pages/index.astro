@@ -30,7 +30,7 @@ const L = faction.labels;
     <div class="ds-grid">
       {groups.map((g) => (
         <a class="ds-card" href={url(`groups/${g.slug}/`)} style={`--card-accent: ${g.swatch}`}>
-          <p class="ds-card__title">{g.rune && <span class="ds-rune" aria-hidden="true">{g.rune} </span>}{g.name}</p>
+          <p class="ds-card__title">{g.name}</p>
           <p class="ds-card__meta">{g.metal}{g.heirloom ? ` · ${g.heirloom}` : ''}</p>
           <p class="ds-card__body">{g.units.length} {L.units.toLowerCase()}, {g.units.reduce((n, u) => n + u.models, 0) + g.characters.reduce((n, c) => n + c.models, 0)} models</p>
         </a>

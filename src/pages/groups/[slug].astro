@@ -18,8 +18,8 @@ const L = faction.labels;
 ---
 <Base title={g.name}>
   <p class="ds-hero__eyebrow"><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>{L.group} · {g.metal}</p>
-  <h1>{g.rune && <span class="ds-rune" aria-hidden="true">{g.rune} </span>}{g.name}</h1>
-  {g.heirloom && <p class="ds-muted">Heirloom: {g.heirloom}{g.runeName ? ` · Wolf Guard rune: ${g.rune} ${g.runeName}` : ''}</p>}
+  <h1>{g.name}</h1>
+  {g.heirloom && <p class="ds-muted">Heirloom: {g.heirloom}</p>}
   {lore && <div class="ds-prose"><Unconfirmed names={lore.frontmatter.unconfirmed} /><lore.Content /></div>}
   {g.characters.length > 0 && (<>
     <h2>{L.characters}</h2>
