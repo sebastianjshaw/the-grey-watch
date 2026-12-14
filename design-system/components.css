@@ -130,3 +130,65 @@ a.ds-card:hover { background: var(--color-surface-raised); color: var(--color-te
 .ds-gallery-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ds-gallery-filters .ds-badge { cursor: pointer; background: transparent; font: inherit; font-size: var(--text-sm); }
 .ds-gallery-filters .ds-badge[aria-pressed='true'] { color: var(--color-heading); border-color: var(--color-accent); }
+
+/* Roster: a quiet, compact list for secondary people (pack leaders) */
+.ds-roster { display: grid; gap: var(--space-5) var(--space-6); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-bottom: var(--space-6); }
+.ds-roster__title { font-size: var(--text-md); color: var(--color-text-muted); margin: 0 0 var(--space-2); letter-spacing: var(--tracking-caps); }
+.ds-roster__list { list-style: none; margin: 0; padding: 0; border-top: var(--border-width) solid var(--color-border); }
+.ds-roster__list li { border-bottom: var(--border-width) solid var(--color-border); }
+.ds-roster__list a { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) 0; text-decoration: none; color: var(--color-text); font-size: var(--text-sm); }
+.ds-roster__list a:hover .ds-roster__name { color: var(--color-link-hover); text-decoration: underline; }
+.ds-roster__meta { color: var(--color-text-muted); text-align: right; }
+
+/* Scroll: sagas are set on a vellum scroll between two rods */
+.ds-scroll { position: relative; max-width: 46rem; margin: var(--space-6) auto var(--space-7); filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.45)); }
+.ds-scroll__rod {
+  position: relative; z-index: 1;
+  height: 1.4rem; margin: 0 -1.6rem; border-radius: 0.7rem;
+  background: linear-gradient(180deg, var(--scroll-rod-light) 0%, var(--scroll-rod) 45%, var(--scroll-rod) 70%, #000 140%);
+}
+.ds-scroll__rod::before, .ds-scroll__rod::after {
+  content: ''; position: absolute; top: 50%; width: 1.9rem; height: 1.9rem; margin-top: -0.95rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--scroll-rod-light), var(--scroll-rod) 60%, #000 120%);
+}
+.ds-scroll__rod::before { left: -1.1rem; }
+.ds-scroll__rod::after { right: -1.1rem; }
+.ds-scroll__paper {
+  position: relative;
+  margin: -0.35rem 0;
+  padding: var(--space-7) clamp(var(--space-5), 6vw, var(--space-8));
+  color: var(--scroll-ink);
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.22), transparent 2.2rem, transparent calc(100% - 2.2rem), rgb(0 0 0 / 0.22)),
+    radial-gradient(ellipse at 50% 40%, var(--scroll-paper) 55%, var(--scroll-paper-deep) 130%),
+    var(--scroll-paper);
+  box-shadow: inset 0.6rem 0 1rem -0.6rem rgb(0 0 0 / 0.35), inset -0.6rem 0 1rem -0.6rem rgb(0 0 0 / 0.35);
+}
+.ds-scroll__paper h1, .ds-scroll__paper h2, .ds-scroll__paper h3 { color: var(--scroll-ink); text-align: center; }
+.ds-scroll__paper h1 { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
+.ds-scroll__paper h2 { font-size: var(--text-xl); margin-top: var(--space-7); }
+.ds-scroll__paper h2::before { content: '❖'; display: block; font-size: var(--text-sm); color: var(--scroll-accent); margin-bottom: var(--space-3); }
+.ds-scroll__paper hr { border-top-color: var(--scroll-ink-muted); }
+.ds-scroll__paper a { color: var(--scroll-accent); }
+.ds-scroll__paper a:hover { color: var(--scroll-ink); }
+.ds-scroll__paper .ds-muted, .ds-scroll__paper em { color: var(--scroll-ink-muted); }
+.ds-scroll__paper .ds-prose { margin: 0 auto; }
+.ds-scroll__subtitle { text-align: center; font-style: italic; color: var(--scroll-ink-muted); margin: 0 auto var(--space-6); max-width: 34rem; }
+.ds-scroll__paper .ds-verse strong { color: var(--scroll-accent); }
+.ds-scroll__paper .ds-prose:not(.ds-verse) > p:first-of-type::first-letter {
+  float: left; font-family: var(--font-display); font-size: 3.4em; line-height: 0.85; padding: 0.06em 0.12em 0 0; color: var(--scroll-cap);
+}
+.ds-scroll__end { text-align: center; margin: var(--space-6) 0 0; font-family: var(--font-display); }
+
+/* Small scroll for the saga index */
+.ds-scroll--card { margin: 0 1.6rem; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.4)); transition: transform var(--duration) var(--ease); }
+.ds-scroll--card .ds-scroll__rod { height: 0.9rem; margin: 0 -1rem; }
+.ds-scroll--card .ds-scroll__rod::before, .ds-scroll--card .ds-scroll__rod::after { width: 1.2rem; height: 1.2rem; margin-top: -0.6rem; }
+.ds-scroll--card .ds-scroll__rod::before { left: -0.7rem; }
+.ds-scroll--card .ds-scroll__rod::after { right: -0.7rem; }
+.ds-scroll--card .ds-scroll__paper { padding: var(--space-5) var(--space-5); text-align: center; }
+.ds-scroll--card .ds-card__title { color: var(--scroll-ink); font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 var(--space-2); }
+.ds-scroll--card .ds-card__body { color: var(--scroll-ink-muted); font-style: italic; margin: 0; }
+a.ds-scroll-link { display: block; text-decoration: none; }
+a.ds-scroll-link:hover .ds-scroll--card { transform: translateY(-3px); }
+.ds-scroll-grid { display: grid; gap: var(--space-7); grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); margin-top: var(--space-6); }

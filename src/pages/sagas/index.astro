@@ -9,11 +9,17 @@ const L = faction.labels;
 <Base title={L.sagas}>
   <h1>{L.sagas}</h1>
   {sagas.length === 0 && <p class="ds-muted">None written yet. Add Markdown files to <code>content/{faction.id}/sagas/</code>.</p>}
-  <div class="ds-grid">
+  <div class="ds-scroll-grid">
     {sagas.map((s) => (
-      <a class="ds-card" href={url(`sagas/${s.slug}/`)}>
-        <p class="ds-card__title">{s.frontmatter.title}</p>
-        {s.frontmatter.summary && <p class="ds-card__body">{s.frontmatter.summary}</p>}
+      <a class="ds-scroll-link" href={url(`sagas/${s.slug}/`)}>
+        <div class="ds-scroll ds-scroll--card">
+          <div class="ds-scroll__rod" aria-hidden="true"></div>
+          <div class="ds-scroll__paper">
+            <p class="ds-card__title">{s.frontmatter.title}</p>
+            {s.frontmatter.summary && <p class="ds-card__body">{s.frontmatter.summary}</p>}
+          </div>
+          <div class="ds-scroll__rod" aria-hidden="true"></div>
+        </div>
       </a>
     ))}
   </div>

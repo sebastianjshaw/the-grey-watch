@@ -159,6 +159,12 @@ export const guests = {
   characters: characters.filter((c) => !isHome(c)),
 };
 
+// Named pack leaders who aren't characters in their own right (Arvid Krayr, Torr Leifson…).
+const characterNameSet = new Set(characters.map((c) => c.name));
+export const packLeaders = units
+  .filter((u) => isHome(u) && u.leader && !characterNameSet.has(u.leader.split(',')[0].trim()))
+  .map((u) => ({ name: u.leader, unit: u }));
+
 export const findCharacter = (slug) => characters.find((c) => c.slug === slug);
 export const findUnit = (slug) => units.find((u) => u.slug === slug);
 export const groupBySlug = (slug) => groups.find((g) => g.slug === slug);

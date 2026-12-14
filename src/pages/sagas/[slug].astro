@@ -20,14 +20,20 @@ const links = [
 ];
 ---
 <Base title={fm.title} description={fm.summary}>
-  <h1>{fm.title}</h1>
-  {fm.summary && <p class="ds-hero__tagline">{fm.summary}</p>}
   {links.length > 0 && (
-    <p class="ds-muted">
+    <p class="ds-muted" style="text-align:center">
       {links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.swatch && <span class="ds-swatch" style={`--swatch: ${l.swatch}`}></span>}{l.label}</a></>)}
     </p>
   )}
   <Unconfirmed names={fm.unconfirmed} />
-  <article class={`ds-prose ${fm.verse ? 'ds-verse' : ''}`}><s.Content /></article>
-  {fm.url && <p><a href={fm.url}>Read the full story →</a></p>}
+  <div class="ds-scroll">
+    <div class="ds-scroll__rod" aria-hidden="true"></div>
+    <div class="ds-scroll__paper">
+      <h1>{fm.title}</h1>
+      {fm.summary && <p class="ds-scroll__subtitle">{fm.summary}</p>}
+      <article class={`ds-prose ${fm.verse ? 'ds-verse' : ''}`}><s.Content /></article>
+      {fm.url && <p class="ds-scroll__end"><a href={fm.url}>Read the full story →</a></p>}
+    </div>
+    <div class="ds-scroll__rod" aria-hidden="true"></div>
+  </div>
 </Base>

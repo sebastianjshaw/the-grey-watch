@@ -58,6 +58,16 @@
   --heading-weight: 700;
   --heading-case: none;
 
+  /* Saga scroll: old vellum on a dark wood rod, copper-brown ink accents */
+  --scroll-paper: #e8dfc9;
+  --scroll-paper-deep: #cdbb94;
+  --scroll-ink: #2a231b;
+  --scroll-ink-muted: #6b5d48;
+  --scroll-accent: #7a3f1c;
+  --scroll-rod: #3d2b1d;
+  --scroll-rod-light: #7a5636;
+  --scroll-cap: var(--palette-copper);
+
   /* Banner chevron used on cards and the masthead */
   --banner-notch: 14px;
 }

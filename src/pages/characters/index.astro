@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import CharacterCard from '../../components/CharacterCard.astro';
 import { faction } from '../../../factions/index.mjs';
-import { groups, ungrouped, guests, sections as extra } from '../../lib/army.mjs';
+import { groups, ungrouped, guests, sections as extra, packLeaders, placeOf } from '../../lib/army.mjs';
+import { url } from '../../lib/url.mjs';
 const L = faction.labels;
 const sections = [
   { title: L.ungrouped, list: ungrouped.characters },
@@ -10,6 +11,17 @@ const sections = [
   ...groups.map((g) => ({ title: g.name, list: g.characters })),
   { title: L.guests, list: guests.characters },
 ].filter((s) => s.list.length);
+
+// Pack leaders, grouped the same way, in a quieter list under the main characters.
+const leaderGroups = [];
+for (const l of packLeaders) {
+  const place = placeOf(l.unit);
+  let g = leaderGroups.find((x) => x.key === place.key);
+  if (!g) leaderGroups.push((g = { key: place.key, name: place.name, swatch: place.swatch, list: [] }));
+  g.list.push(l);
+}
+const order = ['none', ...(faction.sections || []).map((s) => s.slug), ...groups.map((g) => g.slug)];
+leaderGroups.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
 ---
 <Base title={L.characters}>
   <h1>{L.characters}</h1>
@@ -17,4 +29,20 @@ const sections = [
     <h2>{s.title}</h2>
     <div class="ds-grid">{s.list.map((c) => <CharacterCard character={c} />)}</div>
   </>))}
+  {packLeaders.length > 0 && (<>
+    <h2>{L.leader}s</h2>
+    <p class="ds-muted">Named leaders of the {L.units.toLowerCase()}. Each links to their {L.unit.toLowerCase()}.</p>
+    <div class="ds-roster">
+      {leaderGroups.map((g) => (
+        <section class="ds-roster__group">
+          <h3 class="ds-roster__title">{g.swatch && <span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>}{g.name}</h3>
+          <ul class="ds-roster__list">
+            {g.list.map((l) => (
+              <li><a href={url(`units/${l.unit.slug}/`)}><span class="ds-roster__name">{l.name}</span> <span class="ds-roster__meta">{l.unit.name === l.name ? l.unit.type : l.unit.name}</span></a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </>)}
 </Base>

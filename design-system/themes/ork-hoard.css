@@ -48,4 +48,14 @@
   --tracking-caps: 0.04em;
 
   --banner-notch: 0px;
+
+  /* Saga scroll: grubby hide on a scrap-metal pole */
+  --scroll-paper: #d8c79f;
+  --scroll-paper-deep: #a98d5c;
+  --scroll-ink: #2b2116;
+  --scroll-ink-muted: #6a5536;
+  --scroll-accent: #8e1f17;
+  --scroll-rod: #4a4a44;
+  --scroll-rod-light: #8a8a80;
+  --scroll-cap: var(--palette-red);
 }
