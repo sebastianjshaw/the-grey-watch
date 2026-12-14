@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { faction } from '../../../factions/index.mjs';
+import { getEntries } from '../../lib/content.mjs';
+import { url } from '../../lib/url.mjs';
+const sagas = getEntries('sagas');
+const L = faction.labels;
+---
+<Base title={L.sagas}>
+  <h1>{L.sagas}</h1>
+  {sagas.length === 0 && <p class="ds-muted">None written yet. Add Markdown files to <code>content/{faction.id}/sagas/</code>.</p>}
+  <div class="ds-grid">
+    {sagas.map((s) => (
+      <a class="ds-card" href={url(`sagas/${s.slug}/`)}>
+        <p class="ds-card__title">{s.frontmatter.title}</p>
+        {s.frontmatter.summary && <p class="ds-card__body">{s.frontmatter.summary}</p>}
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import Unconfirmed from '../../components/Unconfirmed.astro';
+import { faction } from '../../../factions/index.mjs';
+import { units, attachedTo, groupBySlug } from '../../lib/army.mjs';
+import { getEntry } from '../../lib/content.mjs';
+import { url } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  return units.map((u) => ({ params: { slug: u.slug } }));
+}
+const u = units.find((x) => x.slug === Astro.params.slug);
+const group = groupBySlug(u.group);
+const lore = getEntry('units', u.slug);
+const attached = attachedTo(u);
+const siblings = u.formation ? units.filter((x) => x.formation === u.formation && x.slug !== u.slug) : [];
+const L = faction.labels;
+const facts = [
+  ['Type', u.type],
+  [L.group, group ? group.name : u.groupCell],
+  ['Role', u.loreName && u.loreName !== u.name ? u.loreName : ''],
+  ['Formation', u.formation],
+  ['Number', u.number],
+  [L.leader, u.leader],
+  ['Models', u.models ? String(u.models) : 'None owned yet'],
+  [L.colour, u.colour],
+  ['Insignia', u.insignia ? `${u.insignia}${u.insigniaName ? ` ${u.insigniaName}` : ''}${u.meaning ? `: ${u.meaning}` : ''}` : ''],
+].filter(([, v]) => v);
+const loadouts = [['Leader weapons', u.leaderWeapons], ['Weapons', u.weapons], ['Special weapons', u.specialWeapons]].filter(([, v]) => v.length);
+---
+<Base title={u.name}>
+  <p class="ds-hero__eyebrow">{group ? <a href={url(`groups/${group.slug}/`)}>{group.name}</a> : L.ungrouped} · {L.unit}</p>
+  <h1>{u.insignia && <span class="ds-rune" aria-hidden="true">{u.insignia} </span>}{u.name}</h1>
+  {u.description && <p class="ds-prose">{u.description}</p>}
+  <dl class="ds-facts">
+    {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+    {loadouts.map(([k, v]) => (<><dt>{k}</dt><dd><ul>{v.map((w) => <li>{w}</li>)}</ul></dd></>))}
+  </dl>
+  {loadouts.length > 0 && <p class="ds-muted">Weapon options are magnetised; lists show every option held, not a fixed loadout.</p>}
+  {lore && <div class="ds-prose"><Unconfirmed names={lore.frontmatter.unconfirmed} /><lore.Content /></div>}
+  {attached.length > 0 && (<>
+    <h2>Attached {L.characters.toLowerCase()}</h2>
+    <div class="ds-grid">{attached.map((c) => <CharacterCard character={c} />)}</div>
+  </>)}
+  {siblings.length > 0 && (<>
+    <h2>Also in {u.formation}</h2>
+    <ul>{siblings.map((s) => <li><a href={url(`units/${s.slug}/`)}>{s.name}</a> <span class="ds-muted">({s.type})</span></li>)}</ul>
+  </>)}
+</Base>

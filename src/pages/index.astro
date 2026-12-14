@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { faction } from '../../factions/index.mjs';
+import { groups, totals } from '../lib/army.mjs';
+import { getEntry } from '../lib/content.mjs';
+import { url } from '../lib/url.mjs';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const home = getEntry('pages', 'home');
+const L = faction.labels;
+---
+<Base>
+  <section class="ds-hero">
+    <p class="ds-hero__eyebrow">{faction.subtitle}</p>
+    <h1 class="ds-hero__title">{faction.name}</h1>
+    <p class="ds-hero__tagline">{faction.tagline}</p>
+    <div class="ds-stats">
+      <div><span class="ds-stat__value">{totals.models}</span><span class="ds-stat__label">Models</span></div>
+      <div><span class="ds-stat__value">{totals.units}</span><span class="ds-stat__label">{L.units}</span></div>
+      <div><span class="ds-stat__value">{totals.characters}</span><span class="ds-stat__label">{L.characters}</span></div>
+    </div>
+  </section>
+  {home && (
+    <section class="ds-prose">
+      <Unconfirmed names={home.frontmatter.unconfirmed} />
+      <home.Content />
+    </section>
+  )}
+  <section class="ds-section">
+    <h2>{L.groups}</h2>
+    <div class="ds-grid">
+      {groups.map((g) => (
+        <a class="ds-card" href={url(`groups/${g.slug}/`)} style={`--card-accent: ${g.swatch}`}>
+          <p class="ds-card__title">{g.rune && <span class="ds-rune" aria-hidden="true">{g.rune} </span>}{g.name}</p>
+          <p class="ds-card__meta">{g.metal}{g.heirloom ? ` · ${g.heirloom}` : ''}</p>
+          <p class="ds-card__body">{g.units.length} {L.units.toLowerCase()}, {g.units.reduce((n, u) => n + u.models, 0) + g.characters.reduce((n, c) => n + c.models, 0)} models</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,53 @@
+---
+// Living reference for the design system. Renders every theme side by side
+// from the same components, so token edits can be checked here first.
+import Base from '../layouts/Base.astro';
+import { factions } from '../../factions/index.mjs';
+
+const colourTokens = ['--color-bg', '--color-surface', '--color-surface-raised', '--color-text', '--color-text-muted', '--color-heading', '--color-accent', '--color-accent-strong', '--color-border', '--color-warning-bg', '--color-warning-text'];
+const space = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const type = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
+const themes = Object.values(factions);
+---
+<Base title="Design system">
+  <h1>Design system</h1>
+  <p class="ds-prose">Tokens and components live in <code>design-system/</code>, separate from pages and data. Each faction is a theme: the same components below, re-skinned by its theme file.</p>
+
+  <h2>Scales</h2>
+  <h3>Space</h3>
+  <div>{space.map((n) => <div style={`display:flex;align-items:center;gap:1rem;margin:.25rem 0`}><code style="width:6rem">--space-{n}</code><span style={`display:inline-block;height:.75rem;width:var(--space-${n});background:var(--color-accent)`}></span></div>)}</div>
+  <h3>Type</h3>
+  <div>{type.map((t) => <p style={`font-size:var(--text-${t});margin:.25rem 0`}><code style="font-size:var(--text-xs)">--text-{t}</code> The hours they held</p>)}</div>
+
+  {themes.map((f) => (
+    <section data-theme={f.theme} style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);padding:var(--space-6);margin:var(--space-7) 0;border:1px solid var(--color-border)">
+      <p class="ds-hero__eyebrow">Theme · {f.theme}</p>
+      <h2 style="margin-top:0">{f.name}</h2>
+      <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))">
+        {colourTokens.map((t) => (
+          <div><div style={`height:3rem;background:var(${t});border:1px solid var(--color-border)`}></div><code style="font-size:var(--text-xs)">{t}</code></div>
+        ))}
+        {f.groups.map((g) => (
+          <div><div style={`height:3rem;background:${g.swatch};border:1px solid var(--color-border)`}></div><code style="font-size:var(--text-xs)">{g.name}</code></div>
+        ))}
+      </div>
+      <h3>Type</h3>
+      <h1 style="margin:0">Display heading</h1>
+      <p>Body copy in the body face. <a href="#">A link</a>. <span class="ds-muted">Muted text.</span> <span class="ds-rune">ᛁ ᚱ ᛋ</span></p>
+      <h3>Components</h3>
+      <div class="ds-grid">
+        <div class="ds-card" style={`--card-accent:${f.groups[0]?.swatch}`}>
+          <p class="ds-card__title"><span class="ds-rune">ᚠ </span>Card title</p>
+          <p class="ds-card__meta">Type · 10 models</p>
+          <p class="ds-card__body">Card body, cut at the foot like a banner.</p>
+        </div>
+        <div class="ds-stack">
+          <p><span class="ds-badge">badge</span> <span class="ds-badge ds-badge--unconfirmed">unconfirmed</span></p>
+          <p class="ds-callout"><strong>Unconfirmed:</strong> callout for invented names.</p>
+          <p><span class="ds-swatch"></span>Swatch</p>
+        </div>
+      </div>
+      <dl class="ds-facts"><dt>Fact</dt><dd>Value</dd><dt>Weapons</dt><dd><ul><li>Option one</li><li>Option two</li></ul></dd></dl>
+    </section>
+  ))}
+</Base>

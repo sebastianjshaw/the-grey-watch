@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { faction } from '../../factions/index.mjs';
+---
+<Base title={faction.labels.gallery}>
+  <h1>{faction.labels.gallery}</h1>
+  <p class="ds-prose">No photos yet. Drop images in <code>public/photos/{faction.id}/</code> named by unit or character slug (for example <code>the-horn-riders-1.jpg</code>); unit and character pages will pick them up once the photo strip is wired in.</p>
+</Base>

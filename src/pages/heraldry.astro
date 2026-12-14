@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+import { faction } from '../../factions/index.mjs';
+import { getEntry } from '../lib/content.mjs';
+const page = getEntry('pages', 'heraldry');
+---
+<Base title={faction.labels.heraldry}>
+  <h1>{faction.labels.heraldry}</h1>
+  {page ? <div class="ds-prose"><Unconfirmed names={page.frontmatter.unconfirmed} /><page.Content /></div>
+        : <p class="ds-muted">Add <code>content/{faction.id}/pages/heraldry.md</code>.</p>}
+</Base>

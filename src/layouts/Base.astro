@@ -1,0 +1,58 @@
+---
+import '../../design-system/tokens.css';
+import '../../design-system/themes/grey-watch.css';
+import '../../design-system/themes/ork-hoard.css';
+import '../../design-system/components.css';
+import { faction } from '../../factions/index.mjs';
+import { url } from '../lib/url.mjs';
+import Mark from '../components/Mark.astro';
+
+interface Props { title?: string; description?: string; theme?: string }
+const { title, description = faction.tagline, theme = faction.theme } = Astro.props;
+const L = faction.labels;
+const nav = [
+  ['household/', L.household],
+  ['groups/', L.groups],
+  ['units/', L.units],
+  ['characters/', L.characters],
+  ['sagas/', L.sagas],
+  ['heraldry/', L.heraldry],
+  ['gallery/', L.gallery],
+];
+const here = Astro.url.pathname;
+const pageTitle = title ? `${title} · ${faction.name}` : `${faction.name} · ${faction.subtitle}`;
+---
+<!doctype html>
+<html lang="en-GB" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="ds-masthead">
+      <div class="ds-container ds-masthead__inner">
+        <a class="ds-brand" href={url('/')}>
+          <Mark size={32} />
+          <span class="ds-brand__name">{faction.name}</span>
+        </a>
+        <nav class="ds-nav" aria-label="Main">
+          {nav.map(([href, label]) => (
+            <a href={url(href)} aria-current={here.startsWith(url(href)) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="ds-container">
+      <slot />
+    </main>
+    <footer class="ds-footer">
+      <div class="ds-container">
+        <p>{faction.name}, {faction.subtitle}. Army data from the “{faction.sheet.tab}” tab of {faction.sheet.workbook}; prose in <code>content/{faction.id}/</code>.</p>
+        <p><a href={url('design-system/')}>Design system</a> · Unofficial fan site; Warhammer 40,000 is © Games Workshop.</p>
+      </div>
+    </footer>
+  </body>
+</html>

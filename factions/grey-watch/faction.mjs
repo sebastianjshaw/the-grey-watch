@@ -1,0 +1,124 @@
+// Faction config for the Grey Watch. Everything faction-specific lives here,
+// in content/grey-watch/ (prose) and in design-system/themes/grey-watch.css (look).
+// To add a faction, copy this folder, change the values, and add a theme.
+
+export default {
+  id: 'grey-watch',
+  theme: 'grey-watch',
+  name: 'The Grey Watch',
+  subtitle: '14th Great Company of the Vlka Fenryka',
+  tagline: 'The company that was lost and came back.',
+  homeArmy: '14th Great Company',
+
+  // Where the sheet lives. The build pulls a CSV from the URL in this env var
+  // (a published-to-web CSV link for the tab). Without it, the committed
+  // snapshot in data/grey-watch.sheet.json is used.
+  sheet: {
+    workbook: '40K Army Structures',
+    tab: 'Space Wolves',
+    csvUrlEnv: 'SHEET_CSV_URL_GREY_WATCH',
+    snapshot: 'data/grey-watch.sheet.json',
+  },
+
+  // Sheet header → field. Only the headers named here are read.
+  // `id` is optional: add an "ID" column to the sheet to pin slugs (recommended).
+  columns: {
+    id: 'ID',
+    army: 'Army',
+    designation: 'Designation',
+    group: 'Kindred',
+    number: 'Pack number',
+    type: 'Type',
+    loreName: 'Lore Name',
+    unitName: 'Pack Name',
+    leader: 'Pack Leader',
+    models: 'Models',
+    leaderWeapons: 'Leader Weapons',
+    weapons: 'Weapons',
+    specialWeapons: 'Special Weapons',
+    colour: 'Shoulder Color',
+    insignia: 'Insignia',
+    insigniaName: 'Column 13',
+    meaning: 'Meaning',
+    description: 'Description',
+    notes: 'Column 1',
+  },
+
+  // Map the raw group cell to a group slug (or null for "above the kindreds").
+  groupOf: (cell) => {
+    const v = (cell || '').toLowerCase();
+    if (v.startsWith('járn') || v.startsWith('jarn')) return 'jarnungar';
+    if (v.startsWith('malm')) return 'malmungar';
+    if (v.startsWith('eir')) return 'eirungar';
+    return null;
+  },
+
+  characterDesignations: ['Character', 'Epic Hero'],
+
+  labels: {
+    group: 'Kindred',
+    groups: 'Kindreds',
+    unit: 'Pack',
+    units: 'Packs and formations',
+    leader: 'Pack leader',
+    character: 'Character',
+    characters: 'Characters',
+    household: 'The Jarl’s household',
+    ungrouped: 'Above the kindreds',
+    guests: 'Guests and allies',
+    sagas: 'Sagas',
+    heraldry: 'Heraldry',
+    gallery: 'Gallery',
+    colour: 'Shoulder colour',
+  },
+
+  groups: [
+    {
+      slug: 'jarnungar',
+      name: 'Járnungar',
+      short: 'the Járn',
+      metal: 'Iron',
+      rune: 'ᛁ',
+      runeName: 'Isa',
+      heirloom: 'The iron shield boss',
+      swatch: 'var(--kindred-iron)',
+    },
+    {
+      slug: 'malmungar',
+      name: 'Malmungar',
+      short: 'the Malm',
+      metal: 'Bronze',
+      rune: 'ᚱ',
+      runeName: 'Raidō',
+      heirloom: 'The bronze war-horn',
+      swatch: 'var(--kindred-bronze)',
+    },
+    {
+      slug: 'eirungar',
+      name: 'Eirungar',
+      short: 'the Eir',
+      metal: 'Copper',
+      rune: 'ᛋ',
+      runeName: 'Sowilō',
+      heirloom: 'The copper-sheathed standard pole',
+      swatch: 'var(--kindred-copper)',
+    },
+  ],
+
+  // Character slugs shown on the household page, in order.
+  household: ['skorri-haldorsson', 'jarek-ironhand', 'ulfric-shadeborn'],
+
+  // Invented names not yet confirmed by Seb. Any page mentioning one in its
+  // frontmatter `unconfirmed` list, or any character with one of these names,
+  // shows an "unconfirmed" marker.
+  unconfirmed: [
+    'Grimkel',
+    'Kaldrvik',
+    'Sölvi',
+    'Hafgerding',
+    'Hallvard Hornsong',
+    'Bjarki Frostbane',
+    'Sigvald Runeskin',
+    'Kolbjorn Stillfrost',
+  ],
+};

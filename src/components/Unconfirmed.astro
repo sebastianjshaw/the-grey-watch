@@ -1,0 +1,8 @@
+---
+const { names = [] } = Astro.props;
+---
+{names.length > 0 && (
+  <p class="ds-callout" role="note">
+    <strong>Unconfirmed:</strong> {names.join(', ')}. Invented in drafting and not yet confirmed; open to change.
+  </p>
+)}

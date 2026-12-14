@@ -1,0 +1,12 @@
+---
+import { url } from '../lib/url.mjs';
+import { faction } from '../../factions/index.mjs';
+import { isUnconfirmed } from '../lib/army.mjs';
+const { character } = Astro.props;
+const group = faction.groups.find((g) => g.slug === character.group);
+---
+<a class="ds-card" href={url(`characters/${character.slug}/`)} style={group ? `--card-accent: ${group.swatch}` : undefined}>
+  <p class="ds-card__title">{character.name} {isUnconfirmed(character.name) && <span class="ds-badge ds-badge--unconfirmed">unconfirmed</span>}</p>
+  <p class="ds-card__meta">{[character.title, character.loreName, character.type].filter(Boolean).join(' · ')}</p>
+  {group && <p class="ds-card__body"><span class="ds-swatch" style={`--swatch: ${group.swatch}`}></span>{group.name}</p>}
+</a>

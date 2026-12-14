@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Unconfirmed from '../../components/Unconfirmed.astro';
+import { getEntries } from '../../lib/content.mjs';
+import { findCharacter, groupBySlug } from '../../lib/army.mjs';
+import { url } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  return getEntries('sagas').map((s) => ({ params: { slug: s.slug } }));
+}
+const s = getEntries('sagas').find((x) => x.slug === Astro.params.slug);
+const fm = s.frontmatter;
+const people = (fm.characters || []).map((slug) => findCharacter(slug)).filter(Boolean);
+const kin = (fm.groups || []).map((slug) => groupBySlug(slug)).filter(Boolean);
+---
+<Base title={fm.title} description={fm.summary}>
+  <h1>{fm.title}</h1>
+  {fm.summary && <p class="ds-hero__tagline">{fm.summary}</p>}
+  {(people.length > 0 || kin.length > 0) && (
+    <p class="ds-muted">
+      {kin.map((g) => <a href={url(`groups/${g.slug}/`)}><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>{g.name}</a>).reduce((acc, el) => [...acc, acc.length ? ' · ' : '', el], [])}
+      {people.length > 0 && kin.length > 0 && ' · '}
+      {people.map((c) => <a href={url(`characters/${c.slug}/`)}>{c.name}</a>).reduce((acc, el) => [...acc, acc.length ? ' · ' : '', el], [])}
+    </p>
+  )}
+  <Unconfirmed names={fm.unconfirmed} />
+  <article class={`ds-prose ${fm.verse ? 'ds-verse' : ''}`}><s.Content /></article>
+</Base>

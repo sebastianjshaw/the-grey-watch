@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import { faction } from '../../../factions/index.mjs';
+import { groups, ungrouped, guests } from '../../lib/army.mjs';
+const L = faction.labels;
+const sections = [
+  { title: L.ungrouped, list: ungrouped.characters },
+  ...groups.map((g) => ({ title: g.name, list: g.characters })),
+  { title: L.guests, list: guests.characters },
+].filter((s) => s.list.length);
+---
+<Base title={L.characters}>
+  <h1>{L.characters}</h1>
+  {sections.map((s) => (<>
+    <h2>{s.title}</h2>
+    <div class="ds-grid">{s.list.map((c) => <CharacterCard character={c} />)}</div>
+  </>))}
+</Base>

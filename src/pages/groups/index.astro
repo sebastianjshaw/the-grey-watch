@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { faction } from '../../../factions/index.mjs';
+import { groups } from '../../lib/army.mjs';
+import { url } from '../../lib/url.mjs';
+const L = faction.labels;
+---
+<Base title={L.groups}>
+  <h1>{L.groups}</h1>
+  <table>
+    <thead><tr><th>{L.group}</th><th>Metal</th><th>{faction.id === 'grey-watch' ? 'Rune' : ''}</th><th>{L.units}</th><th>Models</th></tr></thead>
+    <tbody>
+      {groups.map((g) => (
+        <tr>
+          <td><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span><a href={url(`groups/${g.slug}/`)}>{g.name}</a></td>
+          <td>{g.metal}</td>
+          <td>{g.rune && <><span class="ds-rune">{g.rune}</span> {g.runeName}</>}</td>
+          <td>{g.units.length}</td>
+          <td>{g.units.reduce((n, u) => n + u.models, 0) + g.characters.reduce((n, c) => n + c.models, 0)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

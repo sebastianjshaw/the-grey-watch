@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import UnitCard from '../../components/UnitCard.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import Unconfirmed from '../../components/Unconfirmed.astro';
+import { faction } from '../../../factions/index.mjs';
+import { groups } from '../../lib/army.mjs';
+import { getEntry, sagasFor } from '../../lib/content.mjs';
+import { url } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  return groups.map((g) => ({ params: { slug: g.slug } }));
+}
+const g = groups.find((x) => x.slug === Astro.params.slug);
+const lore = getEntry('groups', g.slug);
+const sagas = sagasFor('groups', g.slug);
+const L = faction.labels;
+---
+<Base title={g.name}>
+  <p class="ds-hero__eyebrow"><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span>{L.group} · {g.metal}</p>
+  <h1>{g.rune && <span class="ds-rune" aria-hidden="true">{g.rune} </span>}{g.name}</h1>
+  {g.heirloom && <p class="ds-muted">Heirloom: {g.heirloom}{g.runeName ? ` · Wolf Guard rune: ${g.rune} ${g.runeName}` : ''}</p>}
+  {lore && <div class="ds-prose"><Unconfirmed names={lore.frontmatter.unconfirmed} /><lore.Content /></div>}
+  {g.characters.length > 0 && (<>
+    <h2>{L.characters}</h2>
+    <div class="ds-grid">{g.characters.map((c) => <CharacterCard character={c} />)}</div>
+  </>)}
+  <h2>{L.units}</h2>
+  <div class="ds-grid">{g.units.map((u) => <UnitCard unit={u} />)}</div>
+  {sagas.length > 0 && (<>
+    <h2>{L.sagas}</h2>
+    <ul>{sagas.map((s) => <li><a href={url(`sagas/${s.slug}/`)}>{s.frontmatter.title}</a></li>)}</ul>
+  </>)}
+</Base>

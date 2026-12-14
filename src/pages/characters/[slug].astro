@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Unconfirmed from '../../components/Unconfirmed.astro';
+import { faction } from '../../../factions/index.mjs';
+import { characters, unitFor, groupBySlug, isUnconfirmed, isHome } from '../../lib/army.mjs';
+import { getEntry, sagasFor } from '../../lib/content.mjs';
+import { url } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  return characters.map((c) => ({ params: { slug: c.slug } }));
+}
+const c = characters.find((x) => x.slug === Astro.params.slug);
+const group = groupBySlug(c.group);
+const unit = unitFor(c);
+const lore = getEntry('characters', c.slug);
+const sagas = sagasFor('characters', c.slug);
+const L = faction.labels;
+const flagged = [...new Set([...(isUnconfirmed(c.name) ? [c.name] : []), ...(lore?.frontmatter.unconfirmed || [])])];
+const facts = [
+  ['Model', c.type],
+  ['Rank', c.loreName],
+  [L.group, group ? group.name : isHome(c) ? L.ungrouped : c.army],
+  ['Attached to', unit ? unit.unitName : c.unitName],
+  ['Wargear', c.leaderWeapons.join(', ')],
+  ['Models', c.models ? String(c.models) : 'None owned yet'],
+  [L.colour, c.colour],
+].filter(([, v]) => v);
+---
+<Base title={c.name}>
+  <p class="ds-hero__eyebrow">{group ? <a href={url(`groups/${group.slug}/`)}>{group.name}</a> : isHome(c) ? L.ungrouped : L.guests} · {L.character}</p>
+  <h1>{c.name}</h1>
+  {c.title && <p class="ds-hero__tagline">{c.title}</p>}
+  <Unconfirmed names={flagged} />
+  {c.description && <p class="ds-prose">{c.description}</p>}
+  <dl class="ds-facts">
+    {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'Attached to' && unit ? <a href={url(`units/${unit.slug}/`)}>{v}</a> : v}</dd></>))}
+  </dl>
+  {lore && <div class="ds-prose"><lore.Content /></div>}
+  {sagas.length > 0 && (<>
+    <h2>Appears in</h2>
+    <ul>{sagas.map((s) => <li><a href={url(`sagas/${s.slug}/`)}>{s.frontmatter.title}</a></li>)}</ul>
+  </>)}
+</Base>

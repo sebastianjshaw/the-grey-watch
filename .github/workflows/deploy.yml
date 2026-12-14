@@ -1,0 +1,40 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Nightly rebuild so sheet edits show up without a commit.
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FACTION: grey-watch
+      # Optional: a published-to-web CSV link for the faction's sheet tab.
+      # Unset, the committed snapshot in data/ is used.
+      SHEET_CSV_URL_GREY_WATCH: ${{ secrets.SHEET_CSV_URL_GREY_WATCH }}
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+      # Runs `npm run build`, which fetches the sheet then builds.
+      - uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

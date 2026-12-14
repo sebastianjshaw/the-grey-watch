@@ -1,0 +1,63 @@
+/*
+  Theme: the Grey Watch.
+  Palette sampled from the ancient-banner artwork (banners/ancient-banners-preview.png):
+  void black field, bone runes, steel-grey Wolf Guard border, verdigris and
+  copper Eirungar banner, iron/bronze/copper kindred diamonds.
+  Values are approximate samples from the PNG; adjust against the source SVG if needed.
+*/
+
+@import '@fontsource/cinzel/500.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/400-italic.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+[data-theme='grey-watch'] {
+  /* Raw palette */
+  --palette-void: #151515;
+  --palette-ash: #23262a;
+  --palette-slate: #2f3439;
+  --palette-steel: #9aabb5;
+  --palette-bone: #ebe3d4;
+  --palette-parchment: #d8d3c8;
+  --palette-verdigris: #3e7c70;
+  --palette-verdigris-light: #5a9a8b;
+  --palette-copper: #b87240;
+  --palette-bronze: #a87c3a;
+  --palette-iron: #73777a;
+  --palette-pole: #3d2b1d;
+  --palette-blood: #8e2b25;
+
+  /* Kindred trims */
+  --kindred-iron: var(--palette-iron);
+  --kindred-bronze: var(--palette-bronze);
+  --kindred-copper: var(--palette-copper);
+  --kindred-verdigris: var(--palette-verdigris);
+
+  /* Semantic colour */
+  --color-bg: var(--palette-void);
+  --color-surface: var(--palette-ash);
+  --color-surface-raised: var(--palette-slate);
+  --color-text: var(--palette-bone);
+  --color-text-muted: #b2ab9f;
+  --color-heading: var(--palette-bone);
+  --color-accent: var(--palette-steel);
+  --color-accent-strong: var(--palette-copper);
+  --color-link: var(--palette-steel);
+  --color-link-hover: var(--palette-bone);
+  --color-border: #3b4146;
+  --color-rule: var(--palette-steel);
+  --color-warning-bg: #3a2a16;
+  --color-warning-text: #e8c48a;
+  --color-focus: var(--palette-copper);
+
+  /* Type */
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
+  --font-rune: 'Segoe UI Historic', 'Noto Sans Runic', 'Junicode', serif;
+  --heading-weight: 700;
+  --heading-case: none;
+
+  /* Banner chevron used on cards and the masthead */
+  --banner-notch: 14px;
+}

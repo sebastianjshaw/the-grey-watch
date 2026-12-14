@@ -1,0 +1,52 @@
+/*
+  Design system: base tokens.
+  Faction-agnostic scales (space, type, radius, layout). Themes in ./themes/
+  set colour and font tokens on [data-theme="<id>"]. Components in
+  ./components.css read tokens only, never raw values.
+*/
+
+:root {
+  /* Space: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Type scale (1.25 ratio) */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+  --tracking-caps: 0.08em;
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --border-width: 1px;
+  --rule-width: 2px;
+
+  /* Layout */
+  --measure: 68ch;
+  --page-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

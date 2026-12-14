@@ -1,0 +1,51 @@
+/*
+  Theme: the Ork Hoard (Waaagh! Gorgrot).
+  Placeholder direction from the sheet's colour notes: Evil Sunz red, Bad Moons
+  yellow, bright yellow-green skin for Da Lost Lot, dark olive and rust for
+  Da Armageddon Boyz. Tune once the army has a settled scheme.
+*/
+
+@import '@fontsource/bangers/400.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/400-italic.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+[data-theme='ork-hoard'] {
+  --palette-scrap: #1c1a16;
+  --palette-oil: #2a2620;
+  --palette-plate: #38332a;
+  --palette-red: #b8261c;
+  --palette-yellow: #e3b22b;
+  --palette-skin-bright: #8fb432;
+  --palette-skin-olive: #56602a;
+  --palette-rust: #8a4a22;
+  --palette-glyph: #f2efe6;
+
+  --ork-lost: var(--palette-skin-bright);
+  --ork-armageddon: var(--palette-rust);
+
+  --color-bg: var(--palette-scrap);
+  --color-surface: var(--palette-oil);
+  --color-surface-raised: var(--palette-plate);
+  --color-text: var(--palette-glyph);
+  --color-text-muted: #bdb5a2;
+  --color-heading: var(--palette-yellow);
+  --color-accent: var(--palette-yellow);
+  --color-accent-strong: var(--palette-red);
+  --color-link: var(--palette-yellow);
+  --color-link-hover: var(--palette-glyph);
+  --color-border: #4a4336;
+  --color-rule: var(--palette-red);
+  --color-warning-bg: #3d2410;
+  --color-warning-text: #f3c27a;
+  --color-focus: var(--palette-red);
+
+  --font-display: 'Bangers', Impact, 'Arial Black', sans-serif;
+  --font-body: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
+  --font-rune: var(--font-display);
+  --heading-weight: 400;
+  --heading-case: none;
+  --tracking-caps: 0.04em;
+
+  --banner-notch: 0px;
+}

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import CharacterCard from '../components/CharacterCard.astro';
+import UnitCard from '../components/UnitCard.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+import { faction } from '../../factions/index.mjs';
+import { findCharacter, ungrouped, groups } from '../lib/army.mjs';
+import { getEntry } from '../lib/content.mjs';
+const L = faction.labels;
+const page = getEntry('pages', 'household');
+const named = faction.household.map(findCharacter).filter(Boolean);
+const huskarls = groups.flatMap((g) => g.characters).filter((c) => !faction.household.includes(c.slug));
+const otherCharacters = ungrouped.characters.filter((c) => !faction.household.includes(c.slug));
+---
+<Base title={L.household}>
+  <h1>{L.household}</h1>
+  {page && <div class="ds-prose"><Unconfirmed names={page.frontmatter.unconfirmed} /><page.Content /></div>}
+  <div class="ds-grid">{named.map((c) => <CharacterCard character={c} />)}{otherCharacters.map((c) => <CharacterCard character={c} />)}</div>
+  {huskarls.length > 0 && (<>
+    <h2>Leaders of the {L.groups.toLowerCase()}</h2>
+    <div class="ds-grid">{huskarls.map((c) => <CharacterCard character={c} />)}</div>
+  </>)}
+  <h2>{L.ungrouped}</h2>
+  <div class="ds-grid">{ungrouped.units.map((u) => <UnitCard unit={u} />)}</div>
+</Base>
