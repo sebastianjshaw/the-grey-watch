@@ -10,6 +10,10 @@ const dir = `/${faction.photoDir.replace(/^\/|\/$/g, '')}/`;
 const subjects = [
   ...characters.map((c) => ({ kind: 'character', slug: c.slug, name: c.name, group: c.group, href: `characters/${c.slug}/` })),
   ...units.map((u) => ({ kind: 'unit', slug: u.slug, name: u.name, group: u.group, href: `units/${u.slug}/` })),
+  // A pack leader's name also finds the pack: rannulf-ghost-eye-1.jpg → The Nightfall Guard.
+  ...units
+    .filter((u) => u.leader && u.unitName && !characters.some((c) => c.name === u.leader.split(',')[0].trim()))
+    .map((u) => ({ kind: 'unit', slug: slugify(u.leader), target: u.slug, name: u.name, group: u.group, href: `units/${u.slug}/` })),
 ].sort((a, b) => b.slug.length - a.slug.length); // longest slug first, so "the-red-maw" beats "the-red"
 
 export const photos = Object.entries(files)
@@ -23,5 +27,5 @@ export const photos = Object.entries(files)
   })
   .sort((a, b) => (a.subject?.name || a.file).localeCompare(b.subject?.name || b.file) || a.n - b.n);
 
-export const photosFor = (slug) => photos.filter((p) => p.subject?.slug === slug);
+export const photosFor = (slug) => photos.filter((p) => (p.subject?.target || p.subject?.slug) === slug);
 export const unmatchedPhotos = photos.filter((p) => !p.subject);

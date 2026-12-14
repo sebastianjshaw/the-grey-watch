@@ -102,11 +102,20 @@ export const units = rows.filter((r) => !isCharacter(r)).map((r) => ({ ...r }));
 
 assignSlugs(characters, (r) => slugify(personName(r.leader)), 'character');
 const groupName = (r) => faction.groups.find((g) => g.slug === r.group)?.name || '';
-assignSlugs(units, (r) => slugify(r.unitName || r.loreName || [groupName(r), r.type, r.number].filter(Boolean).join(' ')), 'unit');
+// An unnamed unit (a transport, say) takes its name from the named unit it shares a
+// number with: Hadr's Guard's Rhino → hadrs-guard-rhino. Otherwise kindred + type.
+const parentOf = (r) => units.find((x) => x !== r && x.unitName && x.number && x.number === r.number && (x.group === r.group || !r.group));
+const unitBase = (r) => {
+  if (r.unitName || r.loreName) return slugify(r.unitName || r.loreName);
+  const parent = parentOf(r);
+  return slugify([parent ? parent.unitName : groupName(r), r.type].filter(Boolean).join(' '));
+};
+assignSlugs(units, unitBase, 'unit');
 
 for (const u of units) {
   const shared = u.unitName && units.filter((x) => x.unitName === u.unitName).length > 1;
-  u.name = shared ? distinguisher(u) : u.unitName || u.loreName || u.type;
+  const parent = !u.unitName && !u.loreName ? parentOf(u) : null;
+  u.name = shared ? distinguisher(u) : u.unitName || u.loreName || (parent ? `${u.type} (${parent.unitName})` : u.type);
   u.formation = shared ? u.unitName : '';
 }
 
