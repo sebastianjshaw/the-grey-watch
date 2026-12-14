@@ -17,6 +17,8 @@ export default {
     workbook: '40K Army Structures',
     tab: 'Space Wolves',
     csvUrlEnv: 'SHEET_CSV_URL_GREY_WATCH',
+    // Published-to-web CSV of the Space Wolves tab. The env var above overrides it.
+    csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRCmwFPD_CMKHlDU1BBgH9Gu0gVUhJlfYI_zeusSBa-Pup4IyC260Fm-rl6nNk6fOzm-KBHmPNt23oY/pub?output=csv',
     snapshot: 'data/grey-watch.sheet.json',
   },
 

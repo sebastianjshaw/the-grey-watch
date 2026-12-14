@@ -4,10 +4,10 @@
 import { writeFile } from 'node:fs/promises';
 import { faction } from '../factions/index.mjs';
 
-const url = process.env[faction.sheet.csvUrlEnv];
+const url = process.env[faction.sheet.csvUrlEnv] || faction.sheet.csvUrl;
 
 if (!url) {
-  console.log(`[sheet] ${faction.sheet.csvUrlEnv} not set; using snapshot ${faction.sheet.snapshot}`);
+  console.log(`[sheet] no CSV URL (${faction.sheet.csvUrlEnv} unset, none in config); using snapshot ${faction.sheet.snapshot}`);
   process.exit(0);
 }
 

@@ -53,7 +53,7 @@ GitHub Actions can't read a private sheet. Two options, in order of effort:
 1. **Publish the tab to the web as CSV** (File → Share → Publish to web → the tab → CSV). Anyone with the link can read that tab, but it isn't listed anywhere. Put the link in a repository secret named `SHEET_CSV_URL_GREY_WATCH` (or `SHEET_CSV_URL_ORK_HOARD` for the Orks; each faction reads its own).
 2. **Service account.** Share the sheet with a Google service account and fetch with its key. Keeps the sheet private; more setup. Not built yet.
 
-With no secret set, the build uses the committed snapshot, so the site still deploys. To refresh the snapshot by hand, run `SHEET_CSV_URL_GREY_WATCH=… npm run fetch-sheet` and commit `data/`.
+The Grey Watch's published CSV link is set as `csvUrl` in its faction config, so no secret is needed; a secret overrides it. With no URL at all, the build uses the committed snapshot, so the site still deploys. To refresh the snapshot by hand, run `SHEET_CSV_URL_GREY_WATCH=… npm run fetch-sheet` and commit `data/`.
 
 ## Deploying
 
