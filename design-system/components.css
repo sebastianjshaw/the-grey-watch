@@ -5,6 +5,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Components set display, which would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
+
 html { color-scheme: dark; }
 
 body {
