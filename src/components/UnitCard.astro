@@ -5,7 +5,7 @@ const { unit } = Astro.props;
 const group = faction.groups.find((g) => g.slug === unit.group);
 ---
 <a class="ds-card" href={url(`units/${unit.slug}/`)} style={group ? `--card-accent: ${group.swatch}` : undefined}>
-  <p class="ds-card__title">{unit.insignia && <span class="ds-rune" aria-hidden="true">{unit.insignia} </span>}{unit.name}</p>
+  <p class="ds-card__title">{unit.glyph && <span class="ds-rune" aria-hidden="true">{unit.glyph} </span>}{unit.name}</p>
   <p class="ds-card__meta">{unit.type}{unit.models ? ` · ${unit.models} model${unit.models === 1 ? '' : 's'}` : ' · none owned'}{unit.number && !unit.unitName ? ` · no. ${unit.number}` : ''}</p>
   {unit.leader && <p class="ds-card__body">{faction.labels.leader}: {unit.leader}</p>}
 </a>

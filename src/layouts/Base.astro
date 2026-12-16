@@ -3,7 +3,7 @@ import '../../design-system/tokens.css';
 import '../../design-system/themes/grey-watch.css';
 import '../../design-system/themes/ork-hoard.css';
 import '../../design-system/components.css';
-import { faction } from '../../factions/index.mjs';
+import { faction, factions, factionHref } from '../../factions/index.mjs';
 import { url } from '../lib/url.mjs';
 import Mark from '../components/Mark.astro';
 
@@ -20,6 +20,7 @@ const nav = [
   ['gallery/', L.gallery],
 ];
 const here = Astro.url.pathname;
+const others = Object.values(factions).filter((f) => f !== faction);
 const pageTitle = title ? `${title} · ${faction.name}` : `${faction.name} · ${faction.subtitle}`;
 ---
 <!doctype html>
@@ -51,6 +52,7 @@ const pageTitle = title ? `${title} · ${faction.name}` : `${faction.name} · ${
     <footer class="ds-footer">
       <div class="ds-container">
         <p>{faction.name}, {faction.subtitle}. Army data from the “{faction.sheet.tab}” tab of {faction.sheet.workbook}; prose in <code>content/{faction.id}/</code>.</p>
+        {others.length > 0 && <p>Also here: {others.map((f, i) => <>{i > 0 && ' · '}<a href={factionHref(f)}>{f.name}</a></>)}</p>}
         <p><a href={url('design-system/')}>Design system</a> · Unofficial fan site; Warhammer 40,000 is © Games Workshop.</p>
       </div>
     </footer>

@@ -4,6 +4,8 @@
 export default {
   id: 'ork-hoard',
   theme: 'ork-hoard',
+  // Served at /the-grey-watch/orks/ on the shared Pages site, for now.
+  path: 'orks',
   name: 'Waaagh! Gorgrot',
   subtitle: 'Da Big Detour',
   tagline: 'Went into da warp for da Third War. Came out for da Fourth.',
@@ -13,6 +15,8 @@ export default {
     workbook: '40K Army Structures',
     tab: 'Ork Hoard',
     csvUrlEnv: 'SHEET_CSV_URL_ORK_HOARD',
+    // The same published workbook, Ork Hoard tab (gid 346208580).
+    csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRCmwFPD_CMKHlDU1BBgH9Gu0gVUhJlfYI_zeusSBa-Pup4IyC260Fm-rl6nNk6fOzm-KBHmPNt23oY/pub?gid=346208580&single=true&output=csv',
     snapshot: 'data/ork-hoard.sheet.json',
   },
 
@@ -65,6 +69,7 @@ export default {
   groups: [
     {
       slug: 'da-lost-lot',
+      trim: 'Bright yellow-green skin; clean finish, bright metal. Nothing has had time to rust.',
       name: 'Da Lost Lot',
       short: 'the Lost Lot',
       metal: 'Clean, bright metal',
@@ -72,12 +77,24 @@ export default {
     },
     {
       slug: 'da-armageddon-boyz',
+      trim: 'Dark olive skin; ash dust, chipped paint, heavy rust.',
       name: 'Da Armageddon Boyz',
       short: 'the locals',
       metal: 'Ash, chips and rust',
       swatch: 'var(--ork-armageddon)',
     },
   ],
+
+  trims: {
+    title: 'How to tell da lots apart',
+    column: 'Skin and finish',
+    note: 'Clan colours vary mob by mob. What marks the lot is the skin and the wear, from the army sheet.',
+  },
+  markings: {
+    title: 'Mob colours and glyphs',
+    insignia: 'Glyph',
+    note: 'From the army sheet: each mob’s colours and glyph.',
+  },
 
   photoDir: 'photos/ork-hoard',
 

@@ -48,7 +48,7 @@ Invented names that Seb hasn't confirmed are listed in `unconfirmed` in the fact
 2. Register it in `factions/index.mjs`.
 3. Add `design-system/themes/<new-id>.css` and import it in `src/layouts/Base.astro`.
 4. Add a snapshot in `data/` and prose in `content/<new-id>/`.
-5. Build with `FACTION=<new-id>`. To host it separately, run the workflow with a different `FACTION` and `BASE_PATH`.
+5. Give it a `path` in its config. Every faction is built into the same Pages site: the Grey Watch at the root, the Ork Hoard at `/orks/` (`path: 'orks'`). Add a build step for it in `.github/workflows/deploy.yml`, after the root faction, since each build empties its own output folder.
 
 ## Pulling the sheet at build time
 
@@ -63,4 +63,4 @@ The Grey Watch's published CSV link is set as `csvUrl` in its faction config, so
 
 The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`, on demand, and nightly (to pick up sheet edits). One-off setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-The site is served at `https://sebastianjshaw.github.io/the-grey-watch/`. For a custom domain, set `BASE_PATH=/` in the workflow.
+The site is served at `https://sebastianjshaw.github.io/the-grey-watch/`. The Ork Hoard is at `https://sebastianjshaw.github.io/the-grey-watch/orks/`. For a custom domain, set `SITE_ROOT=/` in the workflow.

@@ -46,6 +46,8 @@ function loadRows() {
         colour: get('colour'),
         insignia: get('insignia'),
         insigniaName: get('insigniaName'),
+        // A short insignia (a rune) is drawn as a glyph; a long one ("White Waaagh! glyph") is text.
+        glyph: [...get('insignia')].length <= 3 ? get('insignia') : '',
         meaning: get('meaning'),
         description: get('description'),
         notes: get('notes'),
@@ -75,7 +77,10 @@ function assignSlugs(rows, baseOf, kind) {
   rows.forEach((r, i) => {
     if (r.id) { r.slug = slugify(r.id); r.slugSource = 'id'; return; }
     let s = bases[i];
-    if (counts[s] > 1 || used.has(s)) {
+    if ((counts[s] > 1 || used.has(s)) && kind === 'unit' && !r.unitName && !r.loreName && r.number) {
+      // Unnamed mobs of the same type (five lots of Boyz): tell them apart by number.
+      s = `${s}-${slugify(r.number)}`;
+    } else if (counts[s] > 1 || used.has(s)) {
       // Shared name (e.g. every vehicle of The Iron Hearth): use what tells them apart.
       const extra = slugify(distinguisher(r));
       if (extra) s = extra;
@@ -117,6 +122,12 @@ for (const u of units) {
   const parent = !u.unitName && !u.loreName ? parentOf(u) : null;
   u.name = shared ? distinguisher(u) : u.unitName || u.loreName || (parent ? `${u.type} (${parent.unitName})` : u.type);
   u.formation = shared ? u.unitName : '';
+}
+// Unnamed units that would read the same ("Boyz", "Boyz") get their number.
+const nameCount = {};
+for (const u of units) nameCount[u.name] = (nameCount[u.name] || 0) + 1;
+for (const u of units) {
+  if (nameCount[u.name] > 1 && !u.unitName && !u.loreName && u.number) u.name = `${u.name} (${faction.labels.unit.toLowerCase()} ${u.number})`;
 }
 
 export const isHome = (r) => r.army === faction.homeArmy;

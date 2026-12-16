@@ -13,21 +13,32 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      FACTION: grey-watch
-      # Optional: a published-to-web CSV link for the faction's sheet tab.
-      # Unset, the committed snapshot in data/ is used.
-      SHEET_CSV_URL_GREY_WATCH: ${{ secrets.SHEET_CSV_URL_GREY_WATCH }}
       ASTRO_TELEMETRY_DISABLED: 1
+      # Optional overrides for the published-to-web CSV links in the faction configs.
+      SHEET_CSV_URL_GREY_WATCH: ${{ secrets.SHEET_CSV_URL_GREY_WATCH }}
+      SHEET_CSV_URL_ORK_HOARD: ${{ secrets.SHEET_CSV_URL_ORK_HOARD }}
     steps:
       - uses: actions/checkout@v7
-      # Runs `npm run build`, which fetches the sheet then builds.
-      - uses: withastro/action@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      # The Grey Watch at the site root, into dist/. Build it first: Astro empties its outDir.
+      - run: npm run build
+      # The Ork Hoard into dist/orks/, served at /the-grey-watch/orks/.
+      - run: npm run build:orks
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build

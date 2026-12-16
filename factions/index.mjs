@@ -10,3 +10,9 @@ if (!factions[factionId]) {
 }
 
 export const faction = factions[factionId];
+
+// Where the shared Pages site lives. Each faction is served at siteRoot + its `path`.
+export const siteRoot = process.env.SITE_ROOT ?? '/the-grey-watch';
+
+// Link to another faction's site on the same Pages host.
+export const factionHref = (f) => `${siteRoot.replace(/\/$/, '')}/${f.path ? `${f.path}/` : ''}`;

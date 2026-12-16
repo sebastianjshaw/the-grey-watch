@@ -13,6 +13,7 @@ const order = (r) => [groups.findIndex((g) => g.slug === r.group), Number(r.numb
 const marked = [...units, ...characters]
   .filter((r) => isHome(r) && r.insignia)
   .sort((a, b) => { const [ga, na] = order(a), [gb, nb] = order(b); return ga - gb || na - nb; });
+const hasMeaning = marked.some((r) => r.meaning);
 const groupName = (slug) => groups.find((g) => g.slug === slug);
 const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`characters/${r.slug}/`);
 ---
@@ -29,36 +30,36 @@ const hrefFor = (r) => units.includes(r) ? url(`units/${r.slug}/`) : url(`charac
   {page ? <div class="ds-prose"><Unconfirmed names={page.frontmatter.unconfirmed} /><page.Content /></div>
         : <p class="ds-muted">Add <code>content/{faction.id}/pages/heraldry.md</code>.</p>}
   {groups.some((g) => g.trim) && (<>
-    <h2>{L.group} trims</h2>
-    <p class="ds-muted">The trim marks the kindred. The runes are each pack's own, from the army sheet.</p>
+    <h2>{faction.trims?.title || `${L.group} trims`}</h2>
+    {faction.trims?.note && <p class="ds-muted">{faction.trims.note}</p>}
     <table>
-      <thead><tr><th>{L.group}</th><th>Trim recipe</th><th>{L.units}</th></tr></thead>
+      <thead><tr><th>{L.group}</th><th>{faction.trims?.column || 'Trim recipe'}</th><th>{L.units}</th></tr></thead>
       <tbody>
         {groups.map((g) => (
           <tr>
             <td><span class="ds-swatch" style={`--swatch: ${g.swatch}`}></span><a href={url(`groups/${g.slug}/`)}>{g.name}</a></td>
             <td>{g.trim}</td>
-            <td>{marked.filter((r) => r.group === g.slug).map((r, i) => <>{i > 0 && ', '}<span class="ds-rune">{r.insignia}</span> <a href={hrefFor(r)}>{r.name}</a></>)}</td>
+            <td>{marked.filter((r) => r.group === g.slug).map((r, i) => <>{i > 0 && ', '}{r.glyph && <><span class="ds-rune">{r.glyph}</span> </>}<a href={hrefFor(r)}>{r.name}</a></>)}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </>)}
   {marked.length > 0 && (<>
-    <h2>{L.unit} shoulder runes</h2>
-    <p class="ds-muted">From the army sheet. The rune sits on the right pauldron as the pack marking.</p>
+    <h2>{faction.markings?.title || `${L.unit} markings`}</h2>
+    {faction.markings?.note && <p class="ds-muted">{faction.markings.note}</p>}
     <table>
-      <thead><tr><th>Rune</th><th>{L.unit}</th><th>{L.group}</th><th>{L.colour}</th><th>Meaning</th></tr></thead>
+      <thead><tr><th>{faction.markings?.insignia || 'Insignia'}</th><th>{L.unit}</th><th>{L.group}</th><th>{L.colour}</th>{hasMeaning && <th>Meaning</th>}</tr></thead>
       <tbody>
         {marked.map((r) => {
           const g = groupName(r.group);
           return (
             <tr>
-              <td><span class="ds-rune">{r.insignia}</span> {r.insigniaName}</td>
+              <td>{r.glyph ? <><span class="ds-rune">{r.glyph}</span> {r.insigniaName}</> : r.insignia}</td>
               <td><a href={hrefFor(r)}>{r.name}</a>{r.formation && <span class="ds-muted"> ({r.formation})</span>}<br /><span class="ds-muted">{r.type}</span></td>
               <td>{placeOf(r).swatch ? <><span class="ds-swatch" style={`--swatch: ${placeOf(r).swatch}`}></span>{placeOf(r).name}</> : <span class="ds-muted">{placeOf(r).name}</span>}</td>
               <td>{r.colour}</td>
-              <td>{r.meaning}</td>
+              {hasMeaning && <td>{r.meaning}</td>}
             </tr>
           );
         })}

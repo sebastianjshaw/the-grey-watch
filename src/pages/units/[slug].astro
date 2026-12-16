@@ -34,7 +34,7 @@ const loadouts = [['Leader weapons', u.leaderWeapons], ['Weapons', u.weapons], [
 ---
 <Base title={u.name}>
   <p class="ds-hero__eyebrow">{placeOf(u).href ? <a href={url(placeOf(u).href)}>{placeOf(u).name}</a> : placeOf(u).name} · {L.unit}</p>
-  <h1>{u.insignia && <span class="ds-rune" aria-hidden="true">{u.insignia} </span>}{u.name}</h1>
+  <h1>{u.glyph && <span class="ds-rune" aria-hidden="true">{u.glyph} </span>}{u.name}</h1>
   {u.description && <p class="ds-prose">{u.description}</p>}
   <PhotoStrip photos={photosFor(u.slug)} />
   <dl class="ds-facts">

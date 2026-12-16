@@ -5,6 +5,8 @@
 export default {
   id: 'grey-watch',
   theme: 'grey-watch',
+  // Served at the root of the shared Pages site.
+  path: '',
   name: 'The Grey Watch',
   subtitle: '14th Great Company of the Vlka Fenryka',
   tagline: 'The company that was lost and came back.',
@@ -115,6 +117,18 @@ export default {
       match: (r) => r.unitName === 'The Iron Hearth' || r.number === '19',
     },
   ],
+
+  // Heraldry page: the table of each pack's marking from the sheet.
+  trims: {
+    title: 'Kindred trims',
+    column: 'Trim recipe',
+    note: 'The trim marks the kindred. The runes are each pack’s own, from the army sheet.',
+  },
+  markings: {
+    title: 'Pack shoulder runes',
+    insignia: 'Rune',
+    note: 'From the army sheet. The rune sits on the right pauldron as the pack marking.',
+  },
 
   // Model photos: <photoDir>/<unit-or-character-slug>-<n>.jpg
   photoDir: 'photos/the-grey-watch',
