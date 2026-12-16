@@ -47,6 +47,8 @@ th { font-family: var(--font-display); font-weight: var(--heading-weight); color
 
 /* Layout */
 .ds-container { max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter); }
+/* Breathing room under the masthead on every page */
+main.ds-container { padding-top: var(--page-top, var(--space-7)); }
 .ds-prose { max-width: var(--measure); }
 .ds-prose img { max-width: 100%; }
 .ds-stack > * + * { margin-top: var(--space-4); }
@@ -65,7 +67,7 @@ th { font-family: var(--font-display); font-weight: var(--heading-weight); color
 .ds-footer { border-top: var(--border-width) solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); padding: var(--space-6) 0; margin-top: var(--space-8); }
 
 /* Hero */
-.ds-hero { padding: var(--space-8) 0 var(--space-6); }
+.ds-hero { padding: var(--space-3) 0 var(--space-6); }
 .ds-hero__eyebrow { font-family: var(--font-display); color: var(--color-accent); letter-spacing: var(--tracking-caps); font-size: var(--text-sm); margin: 0 0 var(--space-2); }
 .ds-hero__title { font-size: var(--text-4xl); margin: 0 0 var(--space-3); }
 .ds-hero__tagline { font-size: var(--text-lg); color: var(--color-text-muted); font-style: italic; margin: 0; }

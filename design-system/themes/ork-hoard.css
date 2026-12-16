@@ -48,6 +48,8 @@
   --tracking-caps: 0.04em;
 
   --banner-notch: 0px;
+  /* Extra room: tilted, shadowed headings need it */
+  --page-top: var(--space-8);
 
   /* Saga scroll: grubby hide on a scrap-metal pole */
   --scroll-paper: #d8c79f;
