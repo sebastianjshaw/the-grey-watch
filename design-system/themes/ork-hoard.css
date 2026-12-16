@@ -59,3 +59,92 @@
   --scroll-rod-light: #8a8a80;
   --scroll-cap: var(--palette-red);
 }
+
+/*
+  Ork Hoard: messier on purpose. A sprayed wall behind everything, hazard stripes
+  on the masthead, cards bolted on slightly crooked, headings with a spray shadow.
+  Scoped to the theme, so the components stay the same for every army.
+*/
+[data-theme='ork-hoard'] body {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgb(28 26 22 / 0.78), rgb(28 26 22 / 0.78)),
+    url('./ork/graffiti.svg');
+  background-size: auto, 1400px 1400px;
+  background-attachment: fixed;
+}
+
+/* Hazard-striped masthead, like a warning plate rivetted on a trukk */
+[data-theme='ork-hoard'] .ds-masthead {
+  background:
+    repeating-linear-gradient(-45deg, var(--palette-yellow) 0 14px, #141210 14px 28px) bottom / 100% 6px no-repeat,
+    var(--color-surface);
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+/* Headings: sprayed, tilted, with a red offset shadow */
+[data-theme='ork-hoard'] h1,
+[data-theme='ork-hoard'] .ds-hero__title {
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  text-shadow: 3px 3px 0 var(--palette-red), 6px 6px 12px rgb(0 0 0 / 0.6);
+}
+[data-theme='ork-hoard'] h2 {
+  display: inline-block;
+  transform: rotate(-1deg);
+  text-shadow: 2px 2px 0 var(--palette-red);
+}
+[data-theme='ork-hoard'] h2::after {
+  content: '';
+  display: block;
+  height: 5px;
+  margin-top: 2px;
+  background: var(--palette-red);
+  clip-path: polygon(0 40%, 8% 0, 30% 60%, 55% 10%, 80% 70%, 100% 20%, 100% 100%, 0 100%);
+}
+
+/* Cards: scrap plates, bolted on crooked, rough cut edges */
+[data-theme='ork-hoard'] .ds-card {
+  background: linear-gradient(160deg, var(--palette-plate), var(--palette-oil));
+  border: 2px solid #12100d;
+  border-top: 4px solid var(--card-accent, var(--color-accent));
+  box-shadow: 4px 5px 0 rgb(0 0 0 / 0.45);
+  clip-path: polygon(0 2%, 4% 0, 60% 1%, 97% 0, 100% 4%, 99% 60%, 100% 97%, 94% 100%, 40% 99%, 3% 100%, 0 95%, 1% 40%);
+  transform: rotate(-0.6deg);
+}
+[data-theme='ork-hoard'] .ds-grid > :nth-child(2n) .ds-card,
+[data-theme='ork-hoard'] .ds-grid > .ds-card:nth-child(2n) { transform: rotate(0.7deg); }
+[data-theme='ork-hoard'] .ds-grid > .ds-card:nth-child(3n) { transform: rotate(-1.1deg); }
+/* Rivets */
+[data-theme='ork-hoard'] .ds-card::before,
+[data-theme='ork-hoard'] .ds-card::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9a9384, #3a352c 70%);
+}
+[data-theme='ork-hoard'] .ds-card::before { left: 8px; }
+[data-theme='ork-hoard'] .ds-card::after { right: 8px; }
+[data-theme='ork-hoard'] a.ds-card:hover { transform: rotate(0deg) scale(1.02); background: linear-gradient(160deg, #453e33, var(--palette-plate)); }
+
+/* Tables and prose sit on a dark plate so the wall doesn't fight the text */
+[data-theme='ork-hoard'] table,
+[data-theme='ork-hoard'] .ds-prose {
+  background: rgb(20 18 15 / 0.82);
+}
+[data-theme='ork-hoard'] .ds-prose { padding: var(--space-3) var(--space-4); }
+
+/* Checks on the footer, Evil Sunz and Goff style */
+[data-theme='ork-hoard'] .ds-footer {
+  border-top: 0;
+  background:
+    repeating-conic-gradient(#141210 0 25%, var(--palette-red) 0 50%) top / 16px 16px repeat-x,
+    rgb(20 18 15 / 0.9);
+  padding-top: calc(var(--space-6) + 8px);
+  background-size: 16px 16px, auto;
+  background-repeat: repeat-x, no-repeat;
+}

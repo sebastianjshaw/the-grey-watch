@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+  <!-- Ork Hoard wall: spray blobs, drips, tags and stencils. Drawn to tile. -->
+  <defs>
+    <filter id="spray" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <g id="glyph"><path d="M8 18 32 8l24 10-6 30-18 10-18-10Zm12 8 4 10 8-4 8 4 4-10-12 4Z"/></g>
+    <g id="skull">
+      <path d="M30 4C14 4 4 14 4 28c0 9 5 15 11 18v10h30V46c6-3 11-9 11-18C56 14 46 4 30 4Z"/>
+      <circle cx="20" cy="28" r="7" fill="#1c1a16"/><circle cx="40" cy="28" r="7" fill="#1c1a16"/>
+      <path d="M26 38h8l-4 7Z" fill="#1c1a16"/>
+      <path d="M20 50v6M27 50v6M34 50v6M41 50v6" stroke="#1c1a16" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- Spray clouds -->
+  <g filter="url(#spray)" opacity="0.55">
+    <circle cx="180" cy="220" r="110" fill="#b8261c"/>
+    <circle cx="1050" cy="160" r="90" fill="#e3b22b"/>
+    <circle cx="760" cy="640" r="130" fill="#8fb432"/>
+    <circle cx="260" cy="1050" r="120" fill="#e3b22b"/>
+    <circle cx="1180" cy="980" r="140" fill="#b8261c"/>
+    <circle cx="560" cy="1300" r="80" fill="#8fb432"/>
+  </g>
+
+  <!-- Tags -->
+  <g font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-weight="900" filter="url(#rough)">
+    <g transform="translate(70 300) rotate(-8)">
+      <text font-size="150" fill="none" stroke="#e3b22b" stroke-width="6" stroke-linejoin="round">WAAAGH!</text>
+      <text x="8" y="8" font-size="150" fill="#b8261c" opacity="0.8">WAAAGH!</text>
+    </g>
+    <g transform="translate(860 560) rotate(6)">
+      <text font-size="110" fill="#8fb432" stroke="#1c1a16" stroke-width="4">DAKKA</text>
+    </g>
+    <g transform="translate(120 820) rotate(-3)">
+      <text font-size="64" fill="#f2efe6" opacity="0.85">ERE WE GO</text>
+    </g>
+    <g transform="translate(760 1200) rotate(-11)">
+      <text font-size="96" fill="none" stroke="#f2efe6" stroke-width="5">GORGROT</text>
+    </g>
+    <g transform="translate(520 120) rotate(4)">
+      <text font-size="46" fill="#b8261c">MORE DAKKA!!</text>
+    </g>
+    <g transform="translate(980 840) rotate(-5)">
+      <text font-size="40" fill="#e3b22b">DA LOST LOT WOZ ERE</text>
+    </g>
+    <g transform="translate(40 1340) rotate(-2)">
+      <text font-size="54" fill="#8a4a22">ARMAGEDDON BOYZ RULE</text>
+    </g>
+  </g>
+
+  <!-- Drips under the big tag -->
+  <g fill="#b8261c" opacity="0.8">
+    <rect x="130" y="316" width="7" height="90" rx="3.5"/><circle cx="133.5" cy="408" r="6"/>
+    <rect x="300" y="300" width="6" height="60" rx="3"/><circle cx="303" cy="362" r="5"/>
+    <rect x="470" y="282" width="8" height="120" rx="4"/><circle cx="474" cy="404" r="7"/>
+    <rect x="610" y="266" width="5" height="44" rx="2.5"/>
+  </g>
+  <g fill="#8fb432" opacity="0.8">
+    <rect x="930" y="602" width="6" height="70" rx="3"/><circle cx="933" cy="674" r="5"/>
+    <rect x="1110" y="620" width="7" height="100" rx="3.5"/><circle cx="1113.5" cy="722" r="6"/>
+  </g>
+
+  <!-- Stencils -->
+  <g fill="#f2efe6" opacity="0.5" filter="url(#soft)">
+    <use href="#glyph" transform="translate(1120 300) scale(3.2) rotate(8 32 32)"/>
+    <use href="#glyph" transform="translate(420 920) scale(2)"/>
+    <use href="#skull" transform="translate(560 420) scale(1.7) rotate(-10 30 30)"/>
+  </g>
+  <g fill="#e3b22b" opacity="0.6" filter="url(#soft)">
+    <use href="#skull" transform="translate(1240 1230) scale(1.1) rotate(12 30 30)"/>
+  </g>
+
+  <!-- Scrawls: arrows, tally marks, crosses -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+    <path d="M380 560 C460 520 540 560 600 520 M580 498 L604 520 L574 538" stroke="#e3b22b" stroke-width="7"/>
+    <path d="M1000 1050 l0 60 M1016 1050 l0 60 M1032 1050 l0 60 M1048 1050 l0 60 M990 1095 l70 -30" stroke="#f2efe6" stroke-width="5" opacity="0.8"/>
+    <path d="M90 600 l40 40 M130 600 l-40 40" stroke="#b8261c" stroke-width="8"/>
+    <path d="M1250 700 l36 36 M1286 700 l-36 36" stroke="#8fb432" stroke-width="7"/>
+    <path d="M700 820 q40 -60 90 0 t90 0" stroke="#b8261c" stroke-width="6" opacity="0.8"/>
+    <circle cx="300" cy="680" r="36" stroke="#8fb432" stroke-width="6" opacity="0.8"/>
+  </g>
+
+  <!-- Overspray speckle -->
+  <g opacity="0.7">
+    <g fill="#b8261c"><circle cx="210" cy="140" r="3"/><circle cx="250" cy="330" r="2"/><circle cx="90" cy="250" r="2.5"/><circle cx="1210" cy="900" r="3"/><circle cx="1100" cy="1050" r="2"/><circle cx="640" cy="230" r="2"/></g>
+    <g fill="#e3b22b"><circle cx="1020" cy="100" r="2.5"/><circle cx="1090" cy="230" r="3"/><circle cx="320" cy="1000" r="2"/><circle cx="200" cy="1110" r="3"/><circle cx="1000" cy="880" r="2"/></g>
+    <g fill="#8fb432"><circle cx="700" cy="580" r="3"/><circle cx="820" cy="720" r="2"/><circle cx="880" cy="600" r="2.5"/><circle cx="520" cy="1270" r="2"/></g>
+  </g>
+</svg>

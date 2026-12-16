@@ -39,11 +39,29 @@ const pageTitle = title ? `${title} · ${faction.name}` : `${faction.name} · ${
           <Mark size={32} />
           <span class="ds-brand__name">{faction.name}</span>
         </a>
-        <nav class="ds-nav" aria-label="Main">
-          {nav.map(([href, label]) => (
-            <a href={url(href)} aria-current={here.startsWith(url(href)) ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
+        <div class="ds-masthead__end">
+          <nav class="ds-nav" aria-label="Main">
+            {nav.map(([href, label]) => (
+              <a href={url(href)} aria-current={here.startsWith(url(href)) ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+          {others.length > 0 && (
+            <details class="ds-army-switch">
+              <summary aria-label={`Army: ${faction.name}. Switch army`} title="Switch army">
+                <Mark size={26} id={faction.id} />
+                <svg class="ds-army-switch__caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+              </summary>
+              <ul class="ds-army-switch__menu">
+                {Object.values(factions).map((f) => (
+                  <li><a href={factionHref(f)} aria-current={f === faction ? 'page' : undefined} data-theme={f.theme}>
+                    <Mark size={28} id={f.id} />
+                    <span><span class="ds-army-switch__name">{f.name}</span><span class="ds-army-switch__sub">{f.subtitle}</span></span>
+                  </a></li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
       </div>
     </header>
     <main class="ds-container">
@@ -56,5 +74,13 @@ const pageTitle = title ? `${title} · ${faction.name}` : `${faction.name} · ${
         <p><a href={url('design-system/')}>Design system</a> · Unofficial fan site; Warhammer 40,000 is © Games Workshop.</p>
       </div>
     </footer>
+    <script>
+      // Close the army menu on outside click or Escape.
+      const sw = document.querySelector<HTMLDetailsElement>('.ds-army-switch');
+      if (sw) {
+        document.addEventListener('click', (e) => { if (!sw.contains(e.target as Node)) sw.open = false; });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary')?.focus(); } });
+      }
+    </script>
   </body>
 </html>
