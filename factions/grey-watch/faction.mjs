@@ -149,6 +149,11 @@ export default {
   },
 
   // Character slugs shown on the household page, in order.
+  // Site-side kindred overrides, by slug, for rows whose sheet kindred is their
+  // origin rather than where they stand. null = above the kindreds.
+  // Skorri came from the Járnungar, but as Jarl he leads none of them; Gunnar does.
+  groupOverrides: { 'skorri-haldorsson': null },
+
   household: ['skorri-haldorsson', 'jarek-ironhand', 'ulfric-shadeborn'],
 
   // Invented names not yet confirmed by Seb. Any page mentioning one in its

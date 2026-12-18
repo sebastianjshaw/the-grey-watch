@@ -15,7 +15,7 @@ Each kindred is led in the field by a huskarl, its senior warrior, who answers t
 
 | Kindred | Huskarl | Rune Priest |
 |---|---|---|
-| Járnungar | Not yet chosen; likely a Wolf Guard Terminator raised to the role | Kolbjorn Stillfrost (2003 Rune Priest model) |
+| Járnungar | Gunnar Axe-Thief, Wolf Guard Terminator | Kolbjorn Stillfrost (2003 Rune Priest model) |
 | Malmungar | Hallvard Hornsong, Wolf Guard Battle Leader | Eldri Stormseer, in Terminator armour (1993 Terminator Librarian model) |
 | Eirungar | Bjarki Frostbane, Ancient | Sigvald Runeskin, Terminator armour covered in carved runes (1993 Rune Priest model) |
 

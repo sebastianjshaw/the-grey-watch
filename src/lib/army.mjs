@@ -106,6 +106,10 @@ export const characters = rows.filter(isCharacter).map((r) => ({ ...r, name: per
 export const units = rows.filter((r) => !isCharacter(r)).map((r) => ({ ...r }));
 
 assignSlugs(characters, (r) => slugify(personName(r.leader)), 'character');
+// Faction overrides: a sheet kindred that is someone's origin, not their place.
+for (const c of characters) {
+  if (faction.groupOverrides && c.slug in faction.groupOverrides) c.group = faction.groupOverrides[c.slug];
+}
 const groupName = (r) => faction.groups.find((g) => g.slug === r.group)?.name || '';
 // An unnamed unit (a transport, say) takes its name from the named unit it shares a
 // number with: Hadr's Guard's Rhino → hadrs-guard-rhino. Otherwise kindred + type.
