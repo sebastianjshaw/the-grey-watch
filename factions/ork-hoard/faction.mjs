@@ -69,7 +69,7 @@ export default {
   groups: [
     {
       slug: 'da-lost-lot',
-      trim: 'Bright yellow-green skin; clean finish, bright metal. Nothing has had time to rust.',
+      trim: 'Bright yellow-green skin (Warboss Green, Skarsnik Green highlights); clean, saturated finish; bright metal, minimal rust.',
       name: 'Da Lost Lot',
       short: 'the Lost Lot',
       metal: 'Clean, bright metal',
@@ -77,7 +77,7 @@ export default {
     },
     {
       slug: 'da-armageddon-boyz',
-      trim: 'Dark olive skin; ash dust, chipped paint, heavy rust.',
+      trim: 'Dark olive skin (Waaagh! Flesh, Warboss Green highlights); ash dust, chipped paint over rust, mud and faded cloth.',
       name: 'Da Armageddon Boyz',
       short: 'the locals',
       metal: 'Ash, chips and rust',

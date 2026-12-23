@@ -150,3 +150,5 @@
   background-size: 16px 16px, auto;
   background-repeat: repeat-x, no-repeat;
 }
+/* ...but not on a scroll, which is its own paper */
+[data-theme='ork-hoard'] .ds-scroll .ds-prose { background: none; padding: 0; }
