@@ -53,7 +53,12 @@ function loadRows() {
         notes: get('notes'),
       };
     })
-    .filter((r) => r.type || r.leader || r.unitName);
+    .filter((r) => r.type || r.leader || r.unitName)
+    .map((r) => {
+      // Site-side names for sheet rows that have none yet (see the faction's fillLeaders).
+      const fill = !r.leader && (faction.fillLeaders || []).find((f) => f.group === r.group && f.type === r.type);
+      return fill ? { ...r, leader: fill.leader } : r;
+    });
 }
 
 // Short display name for a character: "Skorri Haldorsson, the Grey Witness" → "Skorri Haldorsson".
