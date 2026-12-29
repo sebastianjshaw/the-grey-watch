@@ -100,12 +100,5 @@ export default {
 
   household: ['warboss-gorgrot', 'gloomgob'],
 
-  // Names the site gives to sheet rows with an empty Mob Leader. Invented, so
-  // also listed as unconfirmed. Type a name into the sheet and it wins.
-  fillLeaders: [
-    { group: 'da-armageddon-boyz', type: 'Warboss in Mega Armour', leader: 'Warboss Krogg Ironbelly' },
-    { group: 'da-armageddon-boyz', type: 'Warboss', leader: 'Warboss Snagga Ashmaw' },
-  ],
-
   unconfirmed: ['Krogg Ironbelly', 'Snagga Ashmaw'],
 };
