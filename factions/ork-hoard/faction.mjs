@@ -100,5 +100,5 @@ export default {
 
   household: ['warboss-gorgrot', 'gloomgob'],
 
-  unconfirmed: ['Krogg Ironbelly', 'Snagga Ashmaw'],
+  unconfirmed: ['Krogg Ironbelly'],
 };
