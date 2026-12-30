@@ -1,7 +1,7 @@
 ---
 title: Wot Happens Next
 summary: The campaign arc is the merger of the two lots. Who ends up leading it is left for the games to decide.
-order: 2
+order: 3
 characters: [warboss-gorgrot, warboss-ruzgob-ashfang, bigboss-dregga]
 ---
 
