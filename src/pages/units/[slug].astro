@@ -22,6 +22,7 @@ const sagas = sagasFor('units', u.slug);
 const facts = [
   ['Type', u.type],
   [L.group, placeOf(u).name],
+  ['Clan', u.clan],
   ['Role', u.loreName && u.loreName !== u.name ? u.loreName : ''],
   ['Formation', u.formation],
   ['Number', u.number],

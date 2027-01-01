@@ -22,6 +22,7 @@ const facts = [
   ['Model', c.type],
   ['Rank', c.loreName],
   [L.group, isHome(c) ? placeOf(c).name : c.army],
+  ['Clan', c.clan],
   ['Attached to', unit ? unit.unitName : c.unitName],
   ['Wargear', c.leaderWeapons.join(', ')],
   ['Models', c.models ? String(c.models) : 'None owned yet'],

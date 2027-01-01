@@ -33,6 +33,7 @@ function loadRows() {
         army: get('army'),
         designation: get('designation'),
         groupCell: get('group'),
+        clan: get('clan'),
         group: faction.groupOf(get('group')),
         number: get('number'),
         type: get('type'),

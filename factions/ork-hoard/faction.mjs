@@ -24,7 +24,8 @@ export default {
     id: 'ID',
     army: 'Army',
     designation: 'Designation',
-    group: 'Clan',
+    group: 'Lot',
+    clan: 'Clan',
     number: 'Mob number',
     type: 'Type',
     loreName: 'Lore Name',
@@ -39,7 +40,7 @@ export default {
     description: 'Description',
   },
 
-  // "Evil Sunz (Da Lost Lot)" → da-lost-lot; "Da Armageddon Boyz" → da-armageddon-boyz.
+  // Lot column: "Da Lost Lot" → da-lost-lot; "Da Armageddon Boyz" → da-armageddon-boyz.
   groupOf: (cell) => {
     const v = (cell || '').toLowerCase();
     if (v.includes('lost lot')) return 'da-lost-lot';
